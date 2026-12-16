@@ -1,0 +1,79 @@
+/* Reference assignments, with the shared navigation surface adjusted in lot 02 bis. */
+@utility palette-dark {
+  --ui-canvas: var(--color-ink-950);
+  --ui-surface: var(--color-ink-900);
+  --ui-surface-raised: var(--color-ink-800);
+  --ui-sidebar: var(--color-ink-950);
+  --ui-surface-brand: var(--color-cyanotype-900);
+  --ui-chrome: var(--color-cyanotype-900);
+  --ui-surface-hover: var(--color-ink-700);
+  --ui-surface-active: var(--color-raspberry-950);
+  --ui-surface-selected: var(--color-raspberry-950);
+  --ui-surface-disabled: var(--color-ink-900);
+
+  --ui-text-primary: var(--color-ink-50);
+  --ui-text-secondary: var(--color-ink-200);
+  --ui-text-muted: var(--color-ink-300);
+  --ui-text-disabled: var(--color-ink-400);
+
+  --ui-brand: var(--color-cyanotype-300);
+  --ui-on-brand: var(--color-ivory-50);
+  --ui-on-brand-secondary: var(--color-cyanotype-200);
+
+  --ui-accent: var(--color-raspberry-300);
+  --ui-accent-strong: var(--color-raspberry-200);
+  --ui-accent-active: var(--color-raspberry-400);
+  --ui-on-accent: var(--color-raspberry-950);
+
+  --ui-border-subtle: var(--color-ink-600);
+  --ui-border-default: var(--color-ink-400);
+  --ui-border-strong: var(--color-raspberry-300);
+  --ui-border-selected: var(--color-raspberry-300);
+  --ui-focus: var(--color-raspberry-300);
+
+  --ui-primary-bg: var(--color-raspberry-300);
+  --ui-primary-hover: var(--color-raspberry-200);
+  --ui-primary-active: var(--color-raspberry-400);
+  --ui-primary-text: var(--color-raspberry-950);
+
+  --ui-critical-solid-bg: var(--color-coral-300);
+  --ui-critical-solid-hover: var(--color-coral-200);
+  --ui-critical-solid-active: var(--color-coral-400);
+  --ui-critical-solid-text: var(--color-coral-950);
+
+  --ui-overlay: rgb(6 28 49 / .72);
+  --ui-text-ghost: color-mix(in oklab, var(--color-ink-50) 4%, transparent);
+
+  --ui-informative-subtle-bg: color-mix(in oklab, var(--color-azure-400) 5%, var(--ui-canvas));
+  --ui-informative-border: var(--color-azure-400);
+  --ui-informative-icon: var(--color-azure-300);
+  --ui-informative-title: var(--ui-brand);
+  --ui-informative-text: var(--ui-text-secondary);
+  --ui-informative-action: var(--color-azure-200);
+
+  --ui-positive-subtle-bg: color-mix(in oklab, var(--color-jade-400) 5%, var(--ui-canvas));
+  --ui-positive-border: var(--color-jade-400);
+  --ui-positive-icon: var(--color-jade-300);
+  --ui-positive-title: var(--ui-brand);
+  --ui-positive-text: var(--ui-text-secondary);
+  --ui-positive-action: var(--color-jade-200);
+
+  --ui-caution-subtle-bg: color-mix(in oklab, var(--color-amber-400) 5%, var(--ui-canvas));
+  --ui-caution-border: var(--color-amber-400);
+  --ui-caution-icon: var(--color-amber-300);
+  --ui-caution-title: var(--ui-brand);
+  --ui-caution-text: var(--ui-text-secondary);
+  --ui-caution-action: var(--color-amber-200);
+
+  --ui-critical-subtle-bg: color-mix(in oklab, var(--color-coral-400) 5%, var(--ui-canvas));
+  --ui-critical-border: var(--color-coral-400);
+  --ui-critical-icon: var(--color-coral-300);
+  --ui-critical-title: var(--ui-brand);
+  --ui-critical-text: var(--ui-text-secondary);
+  --ui-critical-action: var(--color-coral-200);
+
+  --ui-decor-faint: color-mix(in oklab, var(--ui-accent) 8%, transparent);
+  --ui-decor-soft: color-mix(in oklab, var(--ui-accent) 15%, transparent);
+  --ui-decor: color-mix(in oklab, var(--ui-accent) 25%, transparent);
+  --ui-decor-strong: color-mix(in oklab, var(--ui-accent) 45%, transparent);
+}

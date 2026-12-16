@@ -1,0 +1,82 @@
+/* Shared naming contract, adapted from Quizine Documentation (dev).
+   Components consume roles; pigment assignments live in the context palettes. */
+@theme inline {
+    --color-canvas: var(--ui-canvas);
+    --color-surface: var(--ui-surface);
+    --color-surface-raised: var(--ui-surface-raised);
+    --color-surface-brand: var(--ui-surface-brand);
+    --color-chrome: var(--ui-chrome);
+    --color-sidebar: var(--ui-sidebar);
+    --color-primary-bg: var(--ui-primary-bg);
+    --color-primary-hover: var(--ui-primary-hover);
+    --color-primary-active: var(--ui-primary-active);
+    --color-primary-text: var(--ui-primary-text);
+
+    --color-surface-hover: var(--ui-surface-hover);
+    --color-surface-active: var(--ui-surface-active);
+    --color-surface-selected: var(--ui-surface-selected);
+    --color-surface-disabled: var(--ui-surface-disabled);
+    --color-overlay: var(--ui-overlay);
+
+    --color-content-primary: var(--ui-text-primary);
+    --color-content-secondary: var(--ui-text-secondary);
+    --color-content-muted: var(--ui-text-muted);
+    --color-content-disabled: var(--ui-text-disabled);
+    --color-content-ghost: var(--ui-text-ghost);
+
+    --color-brand: var(--ui-brand);
+    --color-on-brand: var(--ui-on-brand);
+    --color-on-brand-secondary: var(--ui-on-brand-secondary);
+
+    --color-accent: var(--ui-accent);
+    --color-accent-strong: var(--ui-accent-strong);
+    --color-accent-active: var(--ui-accent-active);
+    --color-on-accent: var(--ui-on-accent);
+
+    --color-line-subtle: var(--ui-border-subtle);
+    --color-line-default: var(--ui-border-default);
+    --color-line-strong: var(--ui-border-strong);
+    --color-line-selected: var(--ui-border-selected);
+
+    --color-focus: var(--ui-focus);
+    /* Decoration owns passive surfaces and geometry. Functional controls keep
+       line-default/strong; line-subtle is a reading separator reinforced in
+       high contrast, even when it aliases decor in the standard palettes. */
+    --color-decor-faint: var(--ui-decor-faint);
+    --color-decor-soft: var(--ui-decor-soft);
+    --color-decor: var(--ui-decor);
+    --color-decor-strong: var(--ui-decor-strong);
+
+    --color-informative-subtle-bg: var(--ui-informative-subtle-bg);
+    --color-informative-border: var(--ui-informative-border);
+    --color-informative-icon: var(--ui-informative-icon);
+    --color-informative-title: var(--ui-informative-title);
+    --color-informative-text: var(--ui-informative-text);
+    --color-informative-action: var(--ui-informative-action);
+
+    --color-positive-subtle-bg: var(--ui-positive-subtle-bg);
+    --color-positive-border: var(--ui-positive-border);
+    --color-positive-icon: var(--ui-positive-icon);
+    --color-positive-title: var(--ui-positive-title);
+    --color-positive-text: var(--ui-positive-text);
+    --color-positive-action: var(--ui-positive-action);
+
+    --color-caution-subtle-bg: var(--ui-caution-subtle-bg);
+    --color-caution-border: var(--ui-caution-border);
+    --color-caution-icon: var(--ui-caution-icon);
+    --color-caution-title: var(--ui-caution-title);
+    --color-caution-text: var(--ui-caution-text);
+    --color-caution-action: var(--ui-caution-action);
+
+    --color-critical-subtle-bg: var(--ui-critical-subtle-bg);
+    --color-critical-border: var(--ui-critical-border);
+    --color-critical-icon: var(--ui-critical-icon);
+    --color-critical-title: var(--ui-critical-title);
+    --color-critical-text: var(--ui-critical-text);
+    --color-critical-action: var(--ui-critical-action);
+
+    --color-critical-solid-bg: var(--ui-critical-solid-bg);
+    --color-critical-solid-hover: var(--ui-critical-solid-hover);
+    --color-critical-solid-active: var(--ui-critical-solid-active);
+    --color-critical-solid-text: var(--ui-critical-solid-text);
+}

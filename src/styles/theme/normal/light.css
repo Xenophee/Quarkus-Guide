@@ -1,0 +1,79 @@
+/* Semantic assignments from the chromatic reference. */
+@utility palette-light {
+  --ui-canvas: var(--color-ivory-100);
+  --ui-surface: var(--color-ivory-50);
+  --ui-surface-raised: var(--color-ivory-50);
+  --ui-sidebar: var(--color-ivory-200);
+  --ui-surface-brand: var(--color-cyanotype-900);
+  --ui-chrome: var(--color-cyanotype-900);
+  --ui-surface-hover: var(--color-ivory-200);
+  --ui-surface-active: var(--color-raspberry-200);
+  --ui-surface-selected: var(--color-raspberry-100);
+  --ui-surface-disabled: var(--color-ivory-200);
+
+  --ui-text-primary: var(--color-ink-800);
+  --ui-text-secondary: var(--color-ink-700);
+  --ui-text-muted: var(--color-ink-500);
+  --ui-text-disabled: var(--color-ink-500);
+
+  --ui-brand: var(--color-cyanotype-700);
+  --ui-on-brand: var(--color-ivory-50);
+  --ui-on-brand-secondary: var(--color-cyanotype-200);
+
+  --ui-accent: var(--color-raspberry-700);
+  --ui-accent-strong: var(--color-raspberry-800);
+  --ui-accent-active: var(--color-raspberry-900);
+  --ui-on-accent: var(--color-ivory-50);
+
+  --ui-border-subtle: var(--color-ivory-400);
+  --ui-border-default: var(--color-ivory-800);
+  --ui-border-strong: var(--color-raspberry-700);
+  --ui-border-selected: var(--color-raspberry-700);
+  --ui-focus: var(--color-raspberry-700);
+
+  --ui-primary-bg: var(--color-raspberry-700);
+  --ui-primary-hover: var(--color-raspberry-800);
+  --ui-primary-active: var(--color-raspberry-900);
+  --ui-primary-text: var(--color-ivory-50);
+
+  --ui-critical-solid-bg: var(--color-coral-700);
+  --ui-critical-solid-hover: var(--color-coral-800);
+  --ui-critical-solid-active: var(--color-coral-900);
+  --ui-critical-solid-text: var(--color-ivory-50);
+
+  --ui-overlay: rgb(6 28 49 / .72);
+  --ui-text-ghost: color-mix(in oklab, var(--color-ink-800) 4%, transparent);
+
+  --ui-informative-subtle-bg: color-mix(in oklab, var(--color-azure-600) 5%, var(--ui-canvas));
+  --ui-informative-border: var(--color-azure-700);
+  --ui-informative-icon: var(--color-azure-700);
+  --ui-informative-title: var(--ui-brand);
+  --ui-informative-text: var(--ui-text-secondary);
+  --ui-informative-action: var(--color-azure-800);
+
+  --ui-positive-subtle-bg: color-mix(in oklab, var(--color-jade-600) 5%, var(--ui-canvas));
+  --ui-positive-border: var(--color-jade-700);
+  --ui-positive-icon: var(--color-jade-700);
+  --ui-positive-title: var(--ui-brand);
+  --ui-positive-text: var(--ui-text-secondary);
+  --ui-positive-action: var(--color-jade-800);
+
+  --ui-caution-subtle-bg: color-mix(in oklab, var(--color-amber-600) 5%, var(--ui-canvas));
+  --ui-caution-border: var(--color-amber-700);
+  --ui-caution-icon: var(--color-amber-700);
+  --ui-caution-title: var(--ui-brand);
+  --ui-caution-text: var(--ui-text-secondary);
+  --ui-caution-action: var(--color-amber-800);
+
+  --ui-critical-subtle-bg: color-mix(in oklab, var(--color-coral-600) 5%, var(--ui-canvas));
+  --ui-critical-border: var(--color-coral-700);
+  --ui-critical-icon: var(--color-coral-700);
+  --ui-critical-title: var(--ui-brand);
+  --ui-critical-text: var(--ui-text-secondary);
+  --ui-critical-action: var(--color-coral-800);
+
+  --ui-decor-faint: color-mix(in oklab, var(--ui-accent) 8%, transparent);
+  --ui-decor-soft: color-mix(in oklab, var(--ui-accent) 15%, transparent);
+  --ui-decor: color-mix(in oklab, var(--ui-accent) 25%, transparent);
+  --ui-decor-strong: color-mix(in oklab, var(--ui-accent) 45%, transparent);
+}

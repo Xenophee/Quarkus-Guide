@@ -32,8 +32,8 @@ export default defineConfig({
                     }
                 })
             ],
-			title: 'Quarkus Guide',
-            favicon: '/logo.png',
+			title: 'Quarkus Operandi',
+            favicon: '/favicon.svg',
             locales: {
                 root: {
                     label: 'Français',
@@ -41,7 +41,7 @@ export default defineConfig({
                 },
             },
             logo: {
-                src: './src/assets/logo.png',
+                src: './src/assets/identity/logo-cyanotype.svg',
             },
 			social: [
                 { icon: 'github', label: 'GitHub', href: 'https://github.com/Xenophee' },
