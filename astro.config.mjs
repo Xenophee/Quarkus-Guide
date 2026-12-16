@@ -1,12 +1,18 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
+import { unified } from '@astrojs/markdown-remark';
 import starlight from '@astrojs/starlight';
 import tailwindcss from '@tailwindcss/vite';
-import starlightVersions from 'starlight-versions'
+// import starlightVersions from 'starlight-versions';
 import starlightGiscus from 'starlight-giscus'
 
 // https://astro.build/config
 export default defineConfig({
+    // Preserve Astro 6 whitespace and Starlight's previous CSS specificity.
+    compressHTML: true,
+    scopedStyleStrategy: 'where',
+    // Keep the existing remark/rehype rendering pipeline for this technical migration.
+    markdown: { processor: unified() },
 	integrations: [
 		starlight({
             plugins: [
@@ -52,11 +58,12 @@ export default defineConfig({
 				},*/
                 {
                     label: 'Interface Web Qute',
-                    autogenerate: { directory: 'templates-qute' }, badge: { text: 'Nouveau' },
+                    items: [{ autogenerate: { directory: 'templates-qute' } }],
+                    badge: { text: 'Nouveau' },
                 },
 				{
 					label: 'Panache ORM',
-					autogenerate: { directory: 'panache-orm' },
+					items: [{ autogenerate: { directory: 'panache-orm' } }],
 				},
 			],
 			customCss: ['./src/styles/global.css'],
