@@ -1,0 +1,36 @@
+/* Local WOFF2 fonts; Bitter 600 comes from the official Google Fonts delivery.
+   Provenance and SIL OFL licences: public/fonts/README.md. */
+@font-face {
+    font-family: 'Bitter';
+    src: url('/public/fonts/bitter-600.woff2') format('woff2');
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'IBM Plex Sans';
+    src: url('/public/fonts/ibm-plex-sans-400.woff2') format('woff2');
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'IBM Plex Sans';
+    src: url('/public/fonts/ibm-plex-sans-700.woff2') format('woff2');
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'DM Mono';
+    src: url('/public/fonts/dm-mono-400.woff2') format('woff2');
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+}
+
+@theme {
+    --font-display: 'Bitter', Georgia, serif;
+    --font-sans: 'IBM Plex Sans', Arial, sans-serif;
+    --font-mono: 'DM Mono', Consolas, monospace;
+}
