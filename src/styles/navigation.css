@@ -31,9 +31,11 @@ mobile-starlight-toc nav, mobile-starlight-toc .dropdown { @apply bg-sidebar; }
 #starlight__sidebar :is(a, summary) { transition: background-color .18s ease, color .18s ease, border-color .18s ease; }
 #starlight__sidebar :is(a, summary):focus-visible { outline-offset: -2px; }
 #starlight__sidebar :is(a, summary):hover {
-    background: var(--ui-surface-hover);
+    background: var(--ui-nav-hover-bg);
     color: var(--ui-accent-strong);
 }
+#starlight__sidebar ul ul > li > a:hover:not([aria-current='page']) { position: relative; }
+#starlight__sidebar ul ul > li > a:hover:not([aria-current='page'])::before { content: ''; position: absolute; inset-block: 0; inset-inline-start: -3px; width: 1px; background: var(--ui-border-subtle); }
 #starlight__sidebar a:active { background: var(--ui-surface-active); color: var(--ui-accent-active); }
 #starlight__sidebar [aria-current='page'] {
     color: var(--ui-accent);
@@ -53,7 +55,7 @@ starlight-toc h2 {
     color: var(--ui-text-secondary);
 }
 :is(starlight-toc, mobile-starlight-toc) a:hover {
-    background: var(--ui-surface-hover);
+    background: var(--ui-nav-hover-bg);
     color: var(--ui-accent-strong);
 }
 :is(starlight-toc, mobile-starlight-toc) a[aria-current='true'] {

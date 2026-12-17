@@ -72,6 +72,8 @@ export default defineConfig({
                 SiteTitle: './src/components/SiteTitle.astro',
                 Sidebar: './src/components/Sidebar.astro',
                 MarkdownContent: './src/components/MarkdownContent.astro',
+                PageTitle: './src/components/PageTitle.astro',
+                Search: './src/components/Search.astro',
             },
 		}),
 	],

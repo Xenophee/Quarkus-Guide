@@ -98,3 +98,7 @@
     color: var(--ui-text-primary);
     color-scheme: dark;
 }
+
+/* A normal reading boundary inside brand chrome (native search dialog). */
+[data-color-context="normal"] { @apply palette-dark; color-scheme: dark; }
+:root[data-theme="light"] [data-color-context="normal"] { @apply palette-light; color-scheme: light; }

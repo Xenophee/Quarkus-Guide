@@ -1,0 +1,39 @@
+---
+import NativeSearch from '@astrojs/starlight/components/Search.astro';
+---
+<NativeSearch {...Astro.props} />
+<script>
+    import { closeIcon } from '../lib/pedagogy-svg';
+    // Keep the native dialog, buttons, event handlers and complete Pagefind DOM.
+    const dialog = document.querySelector<HTMLDialogElement>('site-search dialog');
+    const frame = dialog?.querySelector<HTMLElement>('.dialog-frame');
+    if (dialog && frame && !frame.querySelector('.qo-search-head')) {
+        dialog.dataset.colorContext = 'normal';
+        const close = frame.querySelector<HTMLButtonElement>('button[data-close-modal]');
+        const body = document.createElement('div');
+        body.className = 'qo-search-body min-h-0 overflow-auto px-5 pt-[18px] pb-5 max-[450px]:p-[14px]';
+        for (const node of [...frame.childNodes]) if (node !== close) body.append(node);
+        const head = document.createElement('div');
+        head.className = 'qo-search-head flex min-h-[60px] shrink-0 items-center gap-[13px] border-b-2 border-accent bg-surface-brand pr-[10px] text-on-brand max-[450px]:min-h-[54px]';
+        head.dataset.colorContext = 'brand';
+        const mark = document.createElement('span');
+        mark.className = 'qo-search-mark grid w-14 shrink-0 self-stretch place-items-center border-r border-line-subtle text-accent max-[450px]:w-[46px]';
+        mark.setAttribute('aria-hidden', 'true');
+        const magnifier = document.querySelector('site-search button[data-open-modal] svg')?.cloneNode(true);
+        if (magnifier) mark.append(magnifier);
+        const title = document.createElement('span');
+        title.className = 'shrink-0 font-display text-[21px] leading-[1.3] font-semibold max-[450px]:text-[19px]';
+        title.textContent = 'Rechercher';
+        const leader = document.createElement('span');
+        leader.className = 'qo-search-leader relative h-px flex-1'; leader.setAttribute('aria-hidden', 'true');
+        head.append(mark, title, leader);
+        if (close) {
+            // Reuse the very same native button, rather than duplicate its action.
+            close.className = 'qo-search-close grid h-11 w-11 shrink-0 place-items-center border-0 bg-transparent text-on-brand hover:text-accent';
+            close.setAttribute('aria-label', 'Fermer la recherche');
+            close.innerHTML = closeIcon;
+            head.append(close);
+        }
+        frame.replaceChildren(head, body);
+    }
+</script>

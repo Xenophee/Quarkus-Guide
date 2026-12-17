@@ -1,0 +1,33 @@
+/* Native Starlight dialog, native Pagefind field/results; only its outer skin. */
+site-search dialog {
+    width: min(calc(100% - 24px), 640px);
+    height: max-content;
+    min-height: 0;
+    max-height: calc(100dvh - 84px);
+    margin: 60px auto auto;
+    border: 1px solid var(--ui-border-subtle);
+    border-radius: 0;
+    box-shadow: none;
+    background: var(--ui-surface);
+    color: var(--ui-text-primary);
+}
+site-search dialog .dialog-frame { padding: 0; gap: 0; overflow: hidden; min-width: 0; }
+site-search .qo-search-head { min-width: 0; }
+site-search .qo-search-mark { border-color: color-mix(in oklab, var(--ui-on-brand) 25%, transparent); background: repeating-linear-gradient(135deg, transparent 0 6px, color-mix(in oklab, var(--ui-on-brand) 15%, transparent) 6px 7px); }
+site-search .qo-search-mark svg { width: 24px; height: 24px; }
+site-search .qo-search-leader { background: color-mix(in oklab, var(--ui-on-brand) 30%, transparent); }
+site-search .qo-search-leader::after { content: ''; position: absolute; right: 0; top: -2px; width: 5px; height: 5px; border-radius: 50%; border: 1px solid var(--ui-accent); background: var(--ui-surface-brand); }
+site-search .qo-search-head button[data-close-modal] { position: relative; display: grid; align-self: center; height: 44px; width: 44px; padding: 0; color: var(--ui-on-brand); }
+site-search .qo-search-head button[data-close-modal]:is(:hover, :focus-visible) { color: var(--ui-accent); }
+site-search .qo-search-close svg { height: 20px; width: 20px; }
+site-search .qo-search-body > .search-container { padding: 0; }
+/* Preserve the native development message verbatim. */
+site-search .qo-search-body > [dir='ltr'] { padding: 35px 12px; }
+site-search #starlight__search mark { color: var(--ui-text-secondary); }
+@media (max-width: 450px) {
+    site-search dialog { margin: 12px auto auto; max-height: calc(100dvh - 24px); }
+}
+@media (forced-colors: active) {
+    site-search dialog { border-color: CanvasText; }
+    site-search .qo-search-mark { background: none; }
+}

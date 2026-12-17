@@ -107,7 +107,7 @@ export function decoratePedagogy(html: string): string {
                 delete button.properties.title;
                 const feedback = element('span', 'copy-feedback', [text('Copié')]); feedback.properties.ariaHidden = 'true';
                 const label = element('span', 'copy-label', [text('Copier')]); label.properties.ariaHidden = 'true';
-                button.children = [element('span', 'copy-default', [icon(svg.copyIcon), label]), element('span', 'copy-success', [icon(svg.checkIcon)]), feedback];
+                button.children = [element('span', 'copy-shape', [element('span', 'copy-default', [icon(svg.copyIcon), label]), element('span', 'copy-success', [icon(svg.checkIcon)]), feedback])];
                 node.children = node.children.filter(n => n !== copy);
                 header.children.push(copy);
             }

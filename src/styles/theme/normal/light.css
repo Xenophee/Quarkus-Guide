@@ -83,4 +83,16 @@
   --ui-decor-soft: color-mix(in oklab, var(--ui-accent) 15%, transparent);
   --ui-decor: color-mix(in oklab, var(--ui-accent) 25%, transparent);
   --ui-decor-strong: color-mix(in oklab, var(--ui-accent) 45%, transparent);
+
+  --ui-nav-hover-bg: color-mix(in oklab, var(--ui-brand) 12%, var(--ui-sidebar));
+  --ui-on-brand-accent: var(--color-raspberry-300);
+  --ui-level-foundation-bg: var(--ui-surface-selected);
+  --ui-level-foundation-text: var(--ui-accent-strong);
+  --ui-level-foundation-border: var(--ui-level-foundation-text);
+  --ui-level-intermediate-bg: color-mix(in oklab, var(--ui-brand) 9%, var(--ui-surface));
+  --ui-level-intermediate-text: var(--ui-brand);
+  --ui-level-intermediate-border: var(--ui-level-intermediate-text);
+  --ui-level-advanced-bg: var(--ui-tip-subtle-bg);
+  --ui-level-advanced-text: var(--ui-tip-action);
+  --ui-level-advanced-border: var(--ui-level-advanced-text);
 }

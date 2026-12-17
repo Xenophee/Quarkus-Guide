@@ -86,4 +86,15 @@
     --color-critical-solid-hover: var(--ui-critical-solid-hover);
     --color-critical-solid-active: var(--ui-critical-solid-active);
     --color-critical-solid-text: var(--ui-critical-solid-text);
+    --color-nav-hover-bg: var(--ui-nav-hover-bg);
+    --color-on-brand-accent: var(--ui-on-brand-accent);
+    --color-level-foundation-bg: var(--ui-level-foundation-bg);
+    --color-level-foundation-text: var(--ui-level-foundation-text);
+    --color-level-foundation-border: var(--ui-level-foundation-border);
+    --color-level-intermediate-bg: var(--ui-level-intermediate-bg);
+    --color-level-intermediate-text: var(--ui-level-intermediate-text);
+    --color-level-intermediate-border: var(--ui-level-intermediate-border);
+    --color-level-advanced-bg: var(--ui-level-advanced-bg);
+    --color-level-advanced-text: var(--ui-level-advanced-text);
+    --color-level-advanced-border: var(--ui-level-advanced-border);
 }

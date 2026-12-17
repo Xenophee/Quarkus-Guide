@@ -10,12 +10,11 @@ h1, .sl-markdown-content :is(h2, h3, h4, h5, h6) { color: var(--ui-brand); }
 }
 code, pre, kbd, samp, .sl-badge { font-family: var(--font-mono); }
 
-[data-has-sidebar] h1 {
-    margin-block: 0 0.5rem;
-    font-size: clamp(2.125rem, 1.6rem + 1.7vw, 3.125rem);
+.qo-lesson-head h1 {
+    margin: 0;
+    font-size: clamp(2.55rem, 4vw, 3.55rem);
     line-height: 1.12;
-    letter-spacing: -0.035em;
-    text-wrap: balance;
+    letter-spacing: -0.04em;
     overflow-wrap: anywhere;
 }
 .sl-markdown-content {
@@ -28,8 +27,10 @@ code, pre, kbd, samp, .sl-badge { font-family: var(--font-mono); }
     letter-spacing: -0.02em;
     text-wrap: balance;
 }
-.sl-markdown-content h2 { font-size: clamp(1.65rem, 1.4rem + 0.7vw, 2rem); }
-.sl-markdown-content h3 { font-size: 1.5rem; }
+/* Native wrappers share the inline heading metrics so the anchor and hatch
+   follow multiline titles without retaining Starlight's larger line box. */
+.sl-markdown-content :is(.level-h2, .level-h2 > h2) { font-size: clamp(23px, 2.1vw, 30px); line-height: 1.35; letter-spacing: -.025em; }
+.sl-markdown-content :is(.level-h3, .level-h3 > h3) { font-size: 22px; line-height: 1.4; }
 .sl-markdown-content h4 { font-size: 1.25rem; }
 .sl-markdown-content h5 { font-size: 1.125rem; letter-spacing: 0; }
 .sl-markdown-content h6 { font-size: 1rem; letter-spacing: 0.025em; }
@@ -39,18 +40,37 @@ code, pre, kbd, samp, .sl-badge { font-family: var(--font-mono); }
     border: 0;
     margin-block: 2rem 0.875rem;
 }
-.sl-markdown-content .level-h2 {
-    margin-block-start: 3rem;
-    padding-block-start: 1.25rem;
-    border-block-start: 1px solid var(--ui-border-subtle);
+.sl-markdown-content .level-h2:not(:where(.card *, .alert *, .not-content *)) {
+    position: relative;
+    margin-block: 48px 17px;
+    padding-inline-start: 23px;
 }
-.sl-markdown-content > .level-h2:first-child {
+.sl-markdown-content .level-h3:not(:where(.card *, .alert *, .not-content *)) {
+    position: relative;
+    margin-block: 32px 13px;
+    padding-inline-start: 17px;
+}
+.sl-markdown-content .level-h2:not(:where(.card *, .alert *, .not-content *))::before {
+    content: '';
+    position: absolute;
+    inset-block: 4px;
+    inset-inline-start: 0;
+    width: 10px;
+    border-block: 1px solid var(--ui-accent);
+    background: repeating-linear-gradient(135deg, transparent 0 4px, color-mix(in oklab, var(--ui-accent) 50%, transparent) 4px 5px);
+}
+.sl-markdown-content .level-h3:not(:where(.card *, .alert *, .not-content *))::before {
+    content: '';
+    position: absolute;
+    inset-inline-start: 0;
+    top: .42em;
+    width: 7px;
+    height: 13px;
+    border-block: 1px solid var(--ui-border-default);
+    background: repeating-linear-gradient(135deg, transparent 0 3px, color-mix(in oklab, var(--ui-brand) 42%, transparent) 3px 4px);
+}
+.sl-markdown-content > :is(.level-h2, .level-h3):first-child {
     margin-block-start: 0;
-}
-.sl-markdown-content .qo-divider + .level-h2 {
-    border-block-start: 0;
-    padding-block-start: 0;
-    margin-block-start: 2.5rem;
 }
 .sl-markdown-content :is(.level-h4, .level-h5, .level-h6) { margin-block-start: 1.5rem; }
 .sl-markdown-content :is(.level-h2, .level-h3, .level-h4, .level-h5, .level-h6) + * {

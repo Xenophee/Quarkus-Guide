@@ -44,35 +44,35 @@
   --ui-overlay: rgb(6 28 49 / .72);
   --ui-text-ghost: color-mix(in oklab, var(--color-ink-50) 4%, transparent);
 
-  --ui-informative-subtle-bg: color-mix(in oklab, var(--color-azure-400) 5%, var(--ui-canvas));
+  --ui-informative-subtle-bg: color-mix(in oklab, var(--ui-informative-icon) 10%, var(--ui-surface));
   --ui-informative-border: var(--color-azure-400);
   --ui-informative-icon: var(--color-azure-300);
   --ui-informative-title: var(--ui-brand);
   --ui-informative-text: var(--ui-text-secondary);
   --ui-informative-action: var(--color-azure-200);
 
-  --ui-tip-subtle-bg: color-mix(in oklab, var(--color-iris-400) 8%, var(--ui-canvas));
+  --ui-tip-subtle-bg: color-mix(in oklab, var(--ui-tip-icon) 10%, var(--ui-surface));
   --ui-tip-border: var(--color-iris-400);
   --ui-tip-icon: var(--color-iris-300);
   --ui-tip-title: var(--ui-brand);
   --ui-tip-text: var(--ui-text-secondary);
   --ui-tip-action: var(--color-iris-200);
 
-  --ui-positive-subtle-bg: color-mix(in oklab, var(--color-jade-400) 5%, var(--ui-canvas));
+  --ui-positive-subtle-bg: color-mix(in oklab, var(--ui-positive-icon) 10%, var(--ui-surface));
   --ui-positive-border: var(--color-jade-400);
   --ui-positive-icon: var(--color-jade-300);
   --ui-positive-title: var(--ui-brand);
   --ui-positive-text: var(--ui-text-secondary);
   --ui-positive-action: var(--color-jade-200);
 
-  --ui-caution-subtle-bg: color-mix(in oklab, var(--color-amber-400) 5%, var(--ui-canvas));
+  --ui-caution-subtle-bg: color-mix(in oklab, var(--ui-caution-icon) 10%, var(--ui-surface));
   --ui-caution-border: var(--color-amber-400);
   --ui-caution-icon: var(--color-amber-300);
   --ui-caution-title: var(--ui-brand);
   --ui-caution-text: var(--ui-text-secondary);
   --ui-caution-action: var(--color-amber-200);
 
-  --ui-critical-subtle-bg: color-mix(in oklab, var(--color-coral-400) 5%, var(--ui-canvas));
+  --ui-critical-subtle-bg: color-mix(in oklab, var(--ui-critical-icon) 10%, var(--ui-surface));
   --ui-critical-border: var(--color-coral-400);
   --ui-critical-icon: var(--color-coral-300);
   --ui-critical-title: var(--ui-brand);
@@ -83,4 +83,16 @@
   --ui-decor-soft: color-mix(in oklab, var(--ui-accent) 15%, transparent);
   --ui-decor: color-mix(in oklab, var(--ui-accent) 25%, transparent);
   --ui-decor-strong: color-mix(in oklab, var(--ui-accent) 45%, transparent);
+
+  --ui-nav-hover-bg: var(--ui-surface-hover);
+  --ui-on-brand-accent: var(--color-raspberry-300);
+  --ui-level-foundation-text: var(--color-raspberry-300);
+  --ui-level-intermediate-text: var(--color-azure-300);
+  --ui-level-advanced-text: var(--color-iris-300);
+  --ui-level-foundation-bg: color-mix(in oklab, var(--ui-level-foundation-text) 14%, var(--ui-surface));
+  --ui-level-foundation-border: color-mix(in oklab, var(--ui-level-foundation-text) 70%, var(--ui-surface));
+  --ui-level-intermediate-bg: color-mix(in oklab, var(--ui-level-intermediate-text) 14%, var(--ui-surface));
+  --ui-level-intermediate-border: color-mix(in oklab, var(--ui-level-intermediate-text) 70%, var(--ui-surface));
+  --ui-level-advanced-bg: color-mix(in oklab, var(--ui-level-advanced-text) 14%, var(--ui-surface));
+  --ui-level-advanced-border: color-mix(in oklab, var(--ui-level-advanced-text) 70%, var(--ui-surface));
 }

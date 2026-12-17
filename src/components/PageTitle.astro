@@ -1,0 +1,34 @@
+---
+import { getCollection } from 'astro:content';
+import NativePageTitle from '@astrojs/starlight/components/PageTitle.astro';
+import project from 'virtual:starlight/project-context';
+import LevelBadge from './LevelBadge.astro';
+import { editorialHref, editorialNavigation, validateEditorialGraph } from '../lib/editorial';
+
+const route = Astro.locals.starlightRoute;
+const { entry } = route;
+const isArticle = route.hasSidebar && entry.id !== '404';
+const entries = validateEditorialGraph(await getCollection('docs'));
+const hrefFor = (id: string) => editorialHref(id, import.meta.env.BASE_URL, project.trailingSlash);
+const group = editorialNavigation(route.sidebar, hrefFor(entry.id)).group;
+const prerequisites = (entry.data.prerequisites ?? []).map(id => {
+    const target = entries.get(id)!;
+    return { title: target.data.title, href: hrefFor(target.id) };
+});
+---
+{isArticle ? <header class="qo-lesson-head relative min-w-0 border-b border-line-subtle pb-[26px] pl-[22px] max-[450px]:pl-[13px]">
+    <div class="qo-folio-top mb-[22px] flex min-w-0 items-center gap-3 text-content-muted max-[450px]:mb-4 max-[450px]:gap-[7px]" data-pagefind-ignore>
+        <span class="qo-folio-hatch shrink-0" aria-hidden="true"></span>
+        <span class="qo-editorial-thread flex min-w-0 flex-wrap items-center gap-2 font-mono text-xs leading-[1.5] max-[450px]:gap-[5px] max-[450px]:text-[10px]">
+            {group && <><span>{group}</span><span aria-hidden="true">›</span></>}
+            <span class="text-accent">{entry.data.title}</span>
+        </span>
+        <span class="qo-folio-wire relative h-px min-w-4 flex-1 bg-line-subtle" aria-hidden="true"></span>
+    </div>
+    <div class="qo-title-zone relative"><NativePageTitle /></div>
+    {entry.data.lead && <p class="qo-lead mt-[14px] mb-5 max-w-[70ch] text-content-secondary">{entry.data.lead}</p>}
+    {(entry.data.level || prerequisites.length > 0) && <div class="qo-meta-row flex flex-wrap items-center gap-x-5 gap-y-[10px] text-[13px] leading-[1.4] text-content-muted max-[450px]:gap-x-[11px] max-[450px]:gap-y-2" data-pagefind-ignore>
+        {entry.data.level && <LevelBadge level={entry.data.level} />}
+        {prerequisites.length > 0 && <p class="m-0 min-w-0">Prérequis :{' '}{prerequisites.map((p, index) => <>{index > 0 && <span aria-hidden="true"> · </span>}<a class="text-brand underline underline-offset-[3px] hover:text-accent focus-visible:text-accent" href={p.href}>{p.title}</a></>)}</p>}
+    </div>}
+</header> : <NativePageTitle />}

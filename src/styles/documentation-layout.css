@@ -2,13 +2,18 @@
    Equal navigation rails centre the reading axis at every desktop width. */
 :root[data-has-sidebar] {
     --sl-sidebar-width: 17rem;
-    --sl-content-width: 45rem;
+    --sl-content-width: 54rem;
 }
 [data-has-sidebar] .main-pane {
     min-inline-size: 0;
 }
 [data-has-sidebar] .content-panel {
     padding-block: 2rem;
+}
+[data-has-sidebar] .content-panel:has(.qo-lesson-head) {
+    padding-block-start: 36px;
+    padding-block-end: 0;
+    margin-block-end: 80px;
 }
 [data-has-sidebar] .content-panel + .content-panel {
     border-block-start: 0;
@@ -38,4 +43,16 @@
 }
 @media print {
     [data-has-sidebar][data-has-toc] .main-pane { width: 100%; }
+}
+@media (max-width: 71.999rem) {
+    [data-has-sidebar] .content-panel { padding-inline: 24px; }
+    [data-has-sidebar] .content-panel:has(.qo-lesson-head) { margin-block-end: 64px; }
+}
+@media (max-width: 49.999rem) {
+    [data-has-sidebar] .content-panel { padding-inline: 18px; }
+    [data-has-sidebar] .content-panel:has(.qo-lesson-head) { padding-block-start: 28px; }
+}
+@media (max-width: 450px) {
+    [data-has-sidebar] .content-panel { padding-inline: 16px; }
+    [data-has-sidebar] .content-panel:has(.qo-lesson-head) { padding-block-start: 22px; margin-block-end: 52px; }
 }

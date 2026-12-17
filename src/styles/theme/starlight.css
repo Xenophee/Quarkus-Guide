@@ -71,7 +71,7 @@ button[data-open-modal] {
 button[data-open-modal]:hover { color: var(--ui-text-primary); border-color: var(--ui-accent); }
 button[data-open-modal]:active { background: var(--ui-surface-active); }
 button[data-open-modal] > kbd { background: var(--ui-surface-raised); color: var(--ui-text-muted); }
-.sl-menu-button, .sl-menu-button:has(~ :popover-open) {
+.sl-menu-button {
     background: var(--ui-surface);
     color: var(--ui-text-primary);
     border: 1px solid var(--ui-border-default);

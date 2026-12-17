@@ -1,0 +1,25 @@
+/* Drawing geometry belongs to the native PageTitle override, not prose components. */
+.qo-lesson-head::before { content: ''; position: absolute; inset-inline-start: 0; top: 0; bottom: 0; width: 13px; border-inline-start: 1px solid var(--ui-border-default); border-block: 1px solid var(--ui-accent); pointer-events: none; }
+.qo-lesson-head::after { content: ''; position: absolute; inset-inline-end: 0; bottom: -1px; width: 32px; height: 13px; border-inline-end: 1px solid var(--ui-accent); border-bottom: 1px solid var(--ui-accent); pointer-events: none; }
+.qo-title-zone::before { content: ''; position: absolute; inset-inline-start: -22px; top: 9px; width: 1px; height: 44px; background: var(--ui-accent); pointer-events: none; }
+.qo-folio-hatch { width: 28px; height: 14px; border-block: 1px solid var(--ui-accent); background: repeating-linear-gradient(135deg, transparent 0 5px, color-mix(in oklab, var(--ui-accent) 33%, transparent) 5px 6px); }
+.qo-folio-wire::after { content: ''; position: absolute; inset-inline-end: 0; top: -2px; width: 5px; height: 5px; border-radius: 50%; border: 1px solid var(--ui-accent); background: var(--ui-surface); }
+.qo-lead { font: 400 clamp(18px, 1.7vw, 21px)/1.55 var(--font-sans); }
+.qo-level[data-level='fundamental'] { color: var(--ui-level-foundation-text); background: var(--ui-level-foundation-bg); border-color: var(--ui-level-foundation-border); }
+.qo-level[data-level='intermediate'] { color: var(--ui-level-intermediate-text); background: var(--ui-level-intermediate-bg); border-color: var(--ui-level-intermediate-border); }
+.qo-level[data-level='advanced'] { color: var(--ui-level-advanced-text); background: var(--ui-level-advanced-bg); border-color: var(--ui-level-advanced-border); }
+.qo-level[data-level='fundamental'] .qo-level-bars i:nth-child(n+2), .qo-level[data-level='intermediate'] .qo-level-bars i:nth-child(3) { opacity: .25; }
+@media (max-width: 450px) {
+    .qo-lesson-head h1 { font-size: clamp(34px, 10vw, 44px); }
+    .qo-lead { font-size: 18px; }
+    .qo-folio-hatch { width: 20px; }
+    .qo-title-zone::before { inset-inline-start: -13px; height: 32px; }
+    .sl-markdown-content .level-h2:not(:where(.card *, .alert *, .not-content *)) { margin-block-start: 38px; }
+    .sl-markdown-content > .level-h2:first-child { margin-block-start: 0; }
+    .sl-markdown-content :is(.level-h3, .level-h3 > h3) { font-size: 20px; }
+}
+@media (forced-colors: active) {
+    .qo-folio-hatch, .sl-markdown-content :is(.level-h2, .level-h3)::before { background: none; border-color: CanvasText; }
+    .qo-title-zone::before { background: CanvasText; }
+    .qo-level { color: CanvasText!important; background: Canvas!important; border-color: CanvasText!important; }
+}

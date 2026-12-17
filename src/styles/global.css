@@ -16,6 +16,7 @@
 @import './header.css';
 @import './documentation-layout.css';
 @import './typography.css';
+@import './editorial.css';
 @import './navigation.css';
 @import './aside-badge.css';
 @import './documentation-components.css';
@@ -23,3 +24,4 @@
 @import './pedagogy.css';
 @import './source-plates.css';
 @import './mobile-navigation.css';
+@import './search.css';
