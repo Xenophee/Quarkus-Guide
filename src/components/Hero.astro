@@ -1,0 +1,8 @@
+---
+import NativeHero from '@astrojs/starlight/components/Hero.astro';
+import Frontispice from './frontispice/Frontispice.astro';
+
+const isHomepage = Astro.locals.starlightRoute.id === '';
+---
+
+{isHomepage ? <Frontispice /> : <NativeHero><slot /></NativeHero>}

@@ -1,0 +1,23 @@
+/* Three native header children, with equal outer tracks around the search.
+   Below Starlight's 50rem breakpoint its original mobile flex layout remains. */
+@media (min-width: 50rem) {
+    .page > header.header > .header {
+        grid-template-columns: minmax(0, 1fr) clamp(10rem, calc(100vw - 42rem), 22rem) minmax(0, 1fr);
+        gap: 0.75rem;
+    }
+    .page > header.header .title-wrapper { justify-self: start; }
+    .page > header.header > .header > :nth-child(2) { min-inline-size: 0; justify-content: center; }
+    .page > header.header .right-group { justify-self: end; }
+}
+.page > header.header button[data-open-modal] { border-radius: 0; }
+.page > header.header button[data-open-modal] > kbd {
+    border: 1px solid var(--ui-border-default);
+    border-radius: 0;
+    background: var(--ui-surface-raised);
+    color: var(--ui-text-secondary);
+    font: 400 0.625rem/1.5 var(--font-mono);
+}
+.page > header.header button[data-open-modal] > kbd kbd { font: inherit; background: transparent; padding: 0; border: 0; border-radius: 0; }
+@media (min-width: 50rem) and (max-width: 63.999rem) {
+    .page > header.header button[data-open-modal] > kbd { display: none; }
+}

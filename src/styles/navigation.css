@@ -58,8 +58,6 @@ mobile-starlight-toc .toggle { border-color: var(--ui-border-default); }
 /* Native scroll containers stay keyboard-operable. No custom scrolling JS. */
 :is(.sidebar-pane, .right-sidebar, mobile-starlight-toc .dropdown,
     .tablist-wrapper, .sl-markdown-content table, .expressive-code pre) {
-    scrollbar-width: thin;
-    scrollbar-color: var(--ui-border-strong) transparent;
     overscroll-behavior-inline: contain;
 }
 :is(.sidebar-pane, .right-sidebar, mobile-starlight-toc .dropdown) { overscroll-behavior-block: contain; }

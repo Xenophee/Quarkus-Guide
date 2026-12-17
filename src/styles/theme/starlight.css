@@ -102,13 +102,6 @@ site-search dialog::backdrop { background: var(--ui-overlay); }
 #starlight__search :is(input, button):focus-visible { outline: 2px solid var(--ui-focus); outline-offset: -3px; }
 #starlight__search mark { color: var(--ui-accent); text-decoration: underline; }
 
-.hero .sl-link-button.primary {
-    background: var(--ui-primary-bg);
-    color: var(--ui-primary-text);
-    border-color: var(--ui-primary-bg);
-}
-.hero .sl-link-button.primary:hover { background: var(--ui-primary-hover); }
-.hero .sl-link-button.primary:active { background: var(--ui-primary-active); }
 
 /* Browser accessibility preferences remain native; no preferences manager. */
 @media (prefers-reduced-motion: reduce) {
@@ -124,5 +117,4 @@ site-search dialog::backdrop { background: var(--ui-overlay); }
     #starlight__sidebar [aria-current='page'] { border-inline-start-color: Highlight; }
     .sl-badge, .starlight-aside { border-color: CanvasText; }
     .qo-divider { background: CanvasText; }
-    .hero .sl-link-button.primary { border-color: ButtonText; }
 }

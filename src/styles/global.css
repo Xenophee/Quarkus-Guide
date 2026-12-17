@@ -13,11 +13,10 @@
 @import './theme/normal/dark.css';
 @import './theme/contexts.css';
 @import './theme/starlight.css';
+@import './header.css';
 @import './documentation-layout.css';
 @import './typography.css';
 @import './navigation.css';
 @import './aside-badge.css';
 @import './documentation-components.css';
-
-/* Portal spacing is outside the documentary composition. */
-.hero .sl-link-button { @apply px-15; }
+@import './scrollbars.css';

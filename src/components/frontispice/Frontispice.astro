@@ -1,0 +1,166 @@
+---
+import weaver from '../../assets/frontispice/tisserin-cyanotype.webp';
+import Construction from './Construction.astro';
+
+const { hero } = Astro.locals.starlightRoute.entry.data;
+const titleLines = hero!.title!.trim().split('\n');
+const action = hero!.actions[0];
+---
+
+<qo-frontispice class="frontispiece relative isolate block overflow-hidden bg-canvas text-content-primary" data-color-context="brand">
+    <div class="frontispiece-inner relative">
+        <div class="frontispiece-copy">
+            <p class="kicker text-content-secondary">Carnets d'ingénierie logicielle</p>
+            <h1 id="_top" data-page-title class="title text-on-brand">
+                {titleLines.map((line, index) => <span class:list={{ 'text-accent': index === 2 }}>{line}{' '}</span>)}
+            </h1>
+            <p class="description text-content-secondary">{hero!.tagline}</p>
+            <a class="frontispiece-action inline-flex items-center justify-center gap-4 border border-primary-bg bg-primary-bg text-primary-text font-bold" href={action.link}>
+                {action.text}<span aria-hidden="true">→</span>
+            </a>
+        </div>
+    </div>
+    <figure class="plate m-0">
+        <div class="plate-plane relative">
+            <img src={weaver.src} width={weaver.width} height={weaver.height}
+                loading="eager" fetchpriority="high" decoding="async"
+                alt="Un tisserin perché sur une branche auprès de son nid tressé, en cyanotype."
+                aria-describedby="frontispiece-caption" />
+            <Construction />
+        </div>
+        <figcaption class="plate-caption flex flex-wrap items-center justify-end gap-3" id="frontispiece-caption">
+            <span class="caption-copy"><strong>Le tisserin — L'art de bâtir</strong></span>
+        </figcaption>
+    </figure>
+</qo-frontispice>
+
+<style>
+    /* Only the panel containing our homepage Hero escapes the native reading width. */
+    :global(main:has(qo-frontispice)) { padding: 0; }
+    :global(.content-panel:has(qo-frontispice)) { padding: 0; }
+    :global(.sl-container:has(> qo-frontispice)) { max-width: none; }
+    :global(qo-frontispice + .sl-markdown-content:empty) { display: none; }
+    :global(.sl-container:has(> qo-frontispice) > footer) { padding-inline: var(--sl-content-pad-x); }
+    :global(.sl-container:has(> qo-frontispice) > footer:not(:has(a, p))) { display: none; }
+
+    .frontispiece {
+        --frontispiece-height: clamp(40.625rem, calc(100svh - var(--sl-nav-height)), 46rem);
+        display: grid;
+        align-items: center;
+        min-block-size: max(var(--frontispiece-height), calc(100svh - var(--sl-nav-height)));
+        border-block-end: 1px solid var(--ui-border-subtle);
+    }
+    .frontispiece::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        pointer-events: none;
+        background: linear-gradient(90deg, var(--ui-canvas) 0%, var(--ui-canvas) 23%,
+            color-mix(in srgb, var(--ui-canvas) 96%, transparent) 29%,
+            color-mix(in srgb, var(--ui-canvas) 80%, transparent) 36%,
+            color-mix(in srgb, var(--ui-canvas) 28%, transparent) 48%, transparent 65%);
+    }
+    .frontispiece::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        pointer-events: none;
+        background-image: linear-gradient(color-mix(in oklab, var(--ui-on-brand-secondary) 9%, transparent) 1px, transparent 1px),
+            linear-gradient(90deg, color-mix(in oklab, var(--ui-on-brand-secondary) 9%, transparent) 1px, transparent 1px);
+        background-size: 2.5rem 2.5rem;
+        mask-image: linear-gradient(90deg, var(--ui-text-primary) 40%, transparent 85%);
+    }
+    .plate {
+        position: absolute;
+        inset-inline-end: 0;
+        inset-block: 0;
+        block-size: 100%;
+        aspect-ratio: 3 / 2;
+    }
+    .plate-plane { aspect-ratio: 3 / 2; inline-size: 100%; }
+    .plate-plane img {
+        display: block;
+        inline-size: 100%;
+        block-size: auto;
+        mask-image: linear-gradient(90deg, transparent, var(--ui-text-primary) 32%, var(--ui-text-primary) 94%, transparent),
+            linear-gradient(0deg, transparent, var(--ui-text-primary) 6%, var(--ui-text-primary) 97%, transparent);
+        mask-composite: intersect;
+    }
+    .plate-caption {
+        position: absolute;
+        inset-inline-end: 1.5rem;
+        inset-block-end: 1.25rem;
+        z-index: 3;
+        max-inline-size: 100%;
+        text-align: end;
+    }
+    .caption-copy { display: block; }
+    .caption-copy strong {
+        display: block;
+        font: 400 0.625rem/1.5 var(--font-mono);
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--ui-text-primary);
+    }
+    .caption-copy > span { display: block; font-size: 0.6875rem; color: var(--ui-text-secondary); }
+    .frontispiece-inner {
+        z-index: 2;
+        inline-size: 100%;
+        max-inline-size: 91.25rem;
+        margin-inline: auto;
+        padding: 4.5rem clamp(1.25rem, 6vw, 7.5rem) 6.25rem;
+        pointer-events: none;
+    }
+    .frontispiece-copy { inline-size: 56%; max-inline-size: 41rem; pointer-events: auto; }
+    .kicker { display: flex; align-items: center; gap: 0.625rem; font: 400 0.625rem/1.6 var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; }
+    .kicker::before { content: ''; inline-size: 1.375rem; block-size: 1px; background: var(--ui-accent); flex-shrink: 0; }
+    .title {
+        font: 600 clamp(2.75rem, 5.5vw, 5.875rem)/1.02 var(--font-display);
+        letter-spacing: -0.045em;
+        margin-block: 1.375rem;
+    }
+    .title > span { display: block; }
+    .description { font-size: 1.0625rem; line-height: 1.65; max-inline-size: 27rem; }
+    .frontispiece-action { margin-block-start: 1.75rem; min-block-size: 3rem; padding: 0.75rem 1.1875rem; font-size: 0.875rem; line-height: 1.4; border-radius: 0; text-decoration: none; }
+    .frontispiece-action:hover { background: var(--ui-primary-hover); border-color: var(--ui-primary-hover); }
+    .frontispiece-action:active { background: var(--ui-primary-active); border-color: var(--ui-primary-active); color: var(--ui-primary-text); }
+    .coordinate { position: absolute; z-index: 2; inset-inline-start: max(6vw, calc((100% - 91.25rem) / 2 + 5.5rem)); inset-block-end: 1.5rem; font: 400 0.625rem/1.6 var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; }
+
+    /* Reading-first layout when the stage cannot sustain two editorial columns. */
+    @media (max-width: 55.999rem), (max-width: 79.999rem) and (max-aspect-ratio: 6/5) {
+        .frontispiece { display: flex; flex-direction: column; min-block-size: calc(100svh - var(--sl-nav-height)); }
+        .frontispiece::before { display: none; }
+        .frontispiece::after { background-size: 2rem 2rem; opacity: .65; mask-image: linear-gradient(180deg, var(--ui-text-primary), transparent 90%); }
+        .frontispiece-inner { padding: clamp(1.75rem, 4vw, 3rem) clamp(1.25rem, 4vw, 2rem) 2rem; }
+        .frontispiece-copy { inline-size: 100%; max-inline-size: 40rem; margin-inline: auto; }
+        .title { font-size: clamp(2.5rem, 9.8vw, 4.75rem); margin-block: 1rem; }
+        .description { font-size: 1rem; max-inline-size: 29rem; }
+        .frontispiece-action { margin-block-start: 1.5rem; }
+        .plate { position: relative; inset: auto; transform: none; inline-size: 100%; block-size: auto; aspect-ratio: auto; overflow: hidden; }
+        .plate-plane { inline-size: 150%; margin-inline-start: -50%; }
+        .plate-plane img { mask-image: linear-gradient(0deg, transparent, var(--ui-text-primary) 8%, var(--ui-text-primary) 98%, transparent); }
+        .plate-caption { position: relative; inset: auto; padding: .5rem 1.25rem 1.5rem; text-align: start; justify-content: center; }
+    }
+    @media (min-width: 56rem) and (max-width: 79.999rem) and (min-aspect-ratio: 6/5) {
+        .frontispiece { display: grid; align-items: center; min-block-size: max(36rem, calc(100svh - var(--sl-nav-height)), calc(100vw * 2 / 3 + 2rem)); }
+        .frontispiece-inner { padding: 3rem 4vw 4rem; }
+        .frontispiece-copy { inline-size: 52%; margin: 0; }
+        .title { font-size: clamp(2.75rem, 5.3vw, 4.25rem); }
+        .plate { position: absolute; inset: auto 0 auto auto; top: 50%; transform: translateY(-50%); inline-size: 100%; block-size: auto; }
+        .plate-plane { inline-size: 100%; margin: 0; }
+        .plate-caption { position: absolute; inset: auto 1rem .5rem auto; padding: 0; }
+        .frontispiece::before { display: block; background: linear-gradient(90deg, var(--ui-canvas) 23%, color-mix(in srgb, var(--ui-canvas) 96%, transparent) 48%, transparent 68%); mask-image: linear-gradient(180deg, transparent 12%, var(--ui-text-primary) 32%); }
+        .frontispiece::after { mask-image: linear-gradient(90deg, var(--ui-text-primary), transparent 85%); }
+    }
+    @media (forced-colors: active) {
+        .frontispiece { background: Canvas; color: CanvasText; }
+        .frontispiece::before, .frontispiece::after, .plate-plane { display: none; }
+        .plate { position: relative; inset: auto; transform: none; inline-size: 100%; block-size: auto; aspect-ratio: auto; }
+        .plate-caption { position: static; padding: 1rem 1.25rem; text-align: start; }
+        .title, .title > span, .description, .kicker, .caption-copy strong, .caption-copy > span { color: CanvasText; }
+        .frontispiece-action { border-color: ButtonText; color: ButtonText; background: ButtonFace; }
+        .frontispiece-action:focus-visible { outline-color: Highlight; }
+    }
+</style>

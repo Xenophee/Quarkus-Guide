@@ -1,0 +1,45 @@
+/* The homepage viewport belongs to the same existing identity context as its
+   frontispiece. Resolve the viewport thumb there even when data-theme is light.
+   Reuse the palette utility; do not copy any pigment assignment. */
+@media (min-width: 50rem) and (hover: hover) and (pointer: fine) and (forced-colors: none) {
+    :root[data-theme]:has(qo-frontispice) { @apply palette-brand; }
+    html { scrollbar-gutter: stable; }
+}
+
+/* Only real native scroll hosts. No overflow or layout is introduced here.
+   These unlayered rules also replace Expressive Code's scrollbar cosmetics. */
+:is(html, #starlight__sidebar, .right-sidebar, mobile-starlight-toc .dropdown,
+    .sl-markdown-content table, .expressive-code pre, .tablist-wrapper,
+    site-search dialog, site-search .dialog-frame) {
+    scrollbar-width: auto;
+    scrollbar-color: auto;
+
+    @media (min-width: 50rem) and (hover: hover) and (pointer: fine) and (forced-colors: none) {
+        /* Rebind on every host so a nested brand context never inherits a
+           colour already resolved in the surrounding editorial theme. */
+        --qo-scroll-rest: color-mix(in oklab, var(--ui-accent) 65%, transparent);
+        --qo-scroll-hover: var(--ui-accent);
+        scrollbar-width: thin;
+        scrollbar-color: var(--qo-scroll-rest) transparent;
+
+        &:is(:hover, :focus-within) { scrollbar-color: var(--qo-scroll-hover) transparent; }
+
+        @supports selector(::-webkit-scrollbar-thumb) {
+            /* Non-auto standard properties override WebKit pseudo-elements. */
+            &, &:is(:hover, :focus-within) { scrollbar-width: auto; scrollbar-color: auto; }
+            &::-webkit-scrollbar { width: 6px; height: 6px; border-radius: 0; }
+            &::-webkit-scrollbar-track, &::-webkit-scrollbar-corner { background: transparent; border: 0; border-radius: 0; }
+            &::-webkit-scrollbar-thumb { background: var(--qo-scroll-rest); border: 0; border-radius: 0; }
+            &::-webkit-scrollbar-thumb:hover { background-color: var(--qo-scroll-hover); }
+            &::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
+            /* Keep a native 6px hit area around the left rail's 2px handle. */
+            &#starlight__sidebar::-webkit-scrollbar-thumb { border-inline: 2px solid transparent; background-clip: padding-box; }
+        }
+    }
+
+    @media (max-width: 49.999rem), (hover: none), (pointer: coarse), (forced-colors: active) {
+        &::-webkit-scrollbar, &::-webkit-scrollbar-track,
+        &::-webkit-scrollbar-thumb, &::-webkit-scrollbar-corner,
+        &::-webkit-scrollbar-button { all: revert; }
+    }
+}
