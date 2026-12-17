@@ -1,7 +1,4 @@
-/* One semantic palette, adapted to Starlight 0.43 / starlight-tailwind 5.
-   Unlayered intentionally: the integration also writes aliases in utilities.
-   Rebind at every local palette boundary, rather than inheriting aliases
-   already computed in the parent context. */
+
 @utility starlight-palette {
     --sl-font: var(--font-sans);
     --sl-font-mono: var(--font-mono);
@@ -35,9 +32,9 @@
     --sl-color-green-low: var(--ui-positive-subtle-bg);
     --sl-color-green: var(--ui-positive-border);
     --sl-color-green-high: var(--ui-positive-action);
-    --sl-color-purple-low: var(--ui-positive-subtle-bg);
-    --sl-color-purple: var(--ui-positive-border);
-    --sl-color-purple-high: var(--ui-positive-action);
+    --sl-color-purple-low: var(--ui-tip-subtle-bg);
+    --sl-color-purple: var(--ui-tip-border);
+    --sl-color-purple-high: var(--ui-tip-action);
     --sl-color-orange-low: var(--ui-caution-subtle-bg);
     --sl-color-orange: var(--ui-caution-border);
     --sl-color-orange-high: var(--ui-caution-action);

@@ -95,4 +95,16 @@
   --color-coral-800: oklch(0.46096 0.12949 26.966);
   --color-coral-900: oklch(0.38060 0.10508 28.462);
   --color-coral-950: oklch(0.28029 0.06870 26.336);
+
+  --color-iris-50: oklch(0.974 0.009 300);
+  --color-iris-100: oklch(0.944 0.018 300);
+  --color-iris-200: oklch(0.89 0.038 300);
+  --color-iris-300: oklch(0.805 0.067 300);
+  --color-iris-400: oklch(0.724 0.092 299);
+  --color-iris-500: oklch(0.642 0.109 298);
+  --color-iris-600: oklch(0.558 0.119 298);
+  --color-iris-700: oklch(0.481 0.114 298);
+  --color-iris-800: oklch(0.408 0.097 299);
+  --color-iris-900: oklch(0.337 0.075 300);
+  --color-iris-950: oklch(0.257 0.052 301);
 }

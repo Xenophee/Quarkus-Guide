@@ -51,6 +51,13 @@
   --ui-informative-text: var(--ui-text-secondary);
   --ui-informative-action: var(--color-azure-200);
 
+  --ui-tip-subtle-bg: color-mix(in oklab, var(--color-iris-400) 8%, var(--ui-canvas));
+  --ui-tip-border: var(--color-iris-400);
+  --ui-tip-icon: var(--color-iris-300);
+  --ui-tip-title: var(--ui-brand);
+  --ui-tip-text: var(--ui-text-secondary);
+  --ui-tip-action: var(--color-iris-200);
+
   --ui-positive-subtle-bg: color-mix(in oklab, var(--color-jade-400) 5%, var(--ui-canvas));
   --ui-positive-border: var(--color-jade-400);
   --ui-positive-icon: var(--color-jade-300);

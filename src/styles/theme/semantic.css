@@ -54,6 +54,13 @@
     --color-informative-text: var(--ui-informative-text);
     --color-informative-action: var(--ui-informative-action);
 
+    --color-tip-subtle-bg: var(--ui-tip-subtle-bg);
+    --color-tip-border: var(--ui-tip-border);
+    --color-tip-icon: var(--ui-tip-icon);
+    --color-tip-title: var(--ui-tip-title);
+    --color-tip-text: var(--ui-tip-text);
+    --color-tip-action: var(--ui-tip-action);
+
     --color-positive-subtle-bg: var(--ui-positive-subtle-bg);
     --color-positive-border: var(--ui-positive-border);
     --color-positive-icon: var(--ui-positive-icon);

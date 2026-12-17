@@ -1,0 +1,218 @@
+/* Native Expressive Code and FileTree HTML share the approved lot 06 plate.
+   Pseudo-elements own the construction marks; code token/indent nodes stay native. */
+.sl-markdown-content :is(.code-plate, starlight-file-tree) {
+    position: relative;
+    min-width: 0;
+    padding: 0;
+    border: 1px solid var(--ui-border-subtle);
+    border-radius: 0;
+    box-shadow: none;
+    background: var(--ui-surface);
+}
+.sl-markdown-content :is(.code-plate, starlight-file-tree)::before {
+    content: '';
+    position: absolute;
+    z-index: 1;
+    left: -1px;
+    top: -1px;
+    width: 59px;
+    height: 1px;
+    background: var(--ui-accent);
+    pointer-events: none;
+}
+.sl-markdown-content :is(.code-plate, starlight-file-tree)::after {
+    content: '';
+    position: absolute;
+    right: -1px;
+    bottom: -1px;
+    width: 22px;
+    height: 9px;
+    border-right: 1px solid var(--ui-accent);
+    border-bottom: 1px solid var(--ui-accent);
+    pointer-events: none;
+}
+.expressive-code, .sl-markdown-content starlight-file-tree { min-width: 0; margin: 20px 0 30px; }
+.expressive-code {
+    --ec-codeFontFml: var(--font-mono);
+    --ec-uiFontFml: var(--font-mono);
+    --ec-codeFontSize: 13px;
+    --ec-codeLineHt: 1.85;
+    --ec-brdRad: 0;
+    --ec-brdWd: 0;
+    --ec-codeBg: var(--ui-surface);
+    --ec-codePadInl: 0;
+}
+.sl-markdown-content .expressive-code .frame { margin: 0; }
+.sl-markdown-content :is(.code-plate .header, starlight-file-tree .plate-head) {
+    display: flex;
+    position: relative;
+    align-items: center;
+    gap: 12px;
+    min-height: 48px;
+    min-width: 0;
+    margin: 0;
+    padding: 0 8px 0 0;
+    border: 0;
+    border-bottom: 1px solid var(--ui-border-subtle);
+    border-radius: 0;
+    box-shadow: none;
+    background: color-mix(in oklab, var(--ui-brand) 4%, var(--ui-surface));
+}
+.sl-markdown-content .expressive-code .frame .header::before,
+.sl-markdown-content .expressive-code .frame .header::after,
+.sl-markdown-content .expressive-code .frame .title::after { display: none; }
+.plate-mark {
+    position: relative;
+    display: grid;
+    place-items: center;
+    align-self: stretch;
+    flex-shrink: 0;
+    width: 58px;
+    color: var(--ui-brand);
+    background-image: repeating-linear-gradient(135deg, transparent 0 6px, color-mix(in oklab, var(--ui-brand) 13%, transparent) 6px 7px);
+}
+.plate-mark::after { content: ''; position: absolute; width: 1px; right: 0; top: 9px; bottom: 9px; background: var(--ui-border-subtle); }
+.plate-mark .icon { position: relative; width: 23px; height: 23px; }
+.plate-title, .sl-markdown-content .expressive-code .frame .header .title {
+    position: static;
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--ui-brand);
+    font: 400 12px/1.4 var(--font-mono);
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+.language { font: 10px var(--font-mono); color: var(--ui-text-muted); }
+.sl-markdown-content .expressive-code pre {
+    margin: 0;
+    padding: 16px 0 19px;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    background: var(--ui-surface);
+    overflow: auto;
+    overscroll-behavior-inline: contain;
+    counter-reset: source-line;
+}
+.sl-markdown-content .expressive-code pre > code { padding-block: 0; }
+.expressive-code .ec-line { counter-increment: source-line; padding-right: 20px; }
+.expressive-code .ec-line::before {
+    content: counter(source-line);
+    grid-area: gutter;
+    display: block;
+    width: 42px;
+    box-sizing: border-box;
+    margin-right: 13px;
+    padding-right: 12px;
+    text-align: right;
+    border-right: 1px dashed var(--ui-border-subtle);
+    color: var(--ui-text-muted);
+    user-select: none;
+    font: 11px/2.18636 var(--font-mono);
+}
+.expressive-code [data-unnumbered] { --ec-codePadInl: 19px; }
+.expressive-code [data-unnumbered] .ec-line::before { display: none; }
+.sl-markdown-content .expressive-code .frame .copy { position: static; inset: auto; display: block; flex-shrink: 0; width: 80px; height: 44px; margin: 0; }
+.sl-markdown-content .expressive-code .frame .copy button {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    width: 80px;
+    min-width: 80px;
+    height: 44px;
+    margin: 0;
+    padding: 0 7px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: var(--ui-accent);
+    opacity: 1;
+    font: 10px var(--font-mono);
+    overflow: hidden;
+    isolation: isolate;
+    contain: paint;
+    background-clip: padding-box;
+    transition: background-color .18s ease;
+}
+.sl-markdown-content .expressive-code .frame .copy button:is(:hover, :focus-visible) { background: color-mix(in oklab, var(--ui-accent) 7%, transparent); opacity: 1; }
+.sl-markdown-content .expressive-code .frame .copy button:active { background: var(--ui-surface-active); }
+.sl-markdown-content .expressive-code .frame .copy button:focus-visible { outline: 2px solid var(--ui-focus); outline-offset: -3px; }
+.sl-markdown-content .expressive-code .frame .copy button::before,
+.sl-markdown-content .expressive-code .frame .copy button::after {
+    content: '';
+    position: absolute;
+    inset: auto;
+    width: 9px;
+    height: 9px;
+    margin: 0;
+    border-radius: 0;
+    border-color: var(--ui-border-subtle);
+    border-style: solid;
+    background: none;
+    mask: none;
+    opacity: 1;
+    pointer-events: none;
+    transition: border-color .18s ease;
+}
+.sl-markdown-content .expressive-code .frame .copy button::before { left: 4px; top: 5px; border-width: 1px 0 0 1px; }
+.sl-markdown-content .expressive-code .frame .copy button::after { right: 4px; bottom: 5px; border-width: 0 1px 1px 0; }
+.sl-markdown-content .expressive-code .frame .copy button:is(:hover, :focus-visible)::before,
+.sl-markdown-content .expressive-code .frame .copy button:is(:hover, :focus-visible)::after { border-color: var(--ui-accent); }
+.copy-default { display: flex; align-items: center; gap: 7px; }
+.copy-success { display: grid; place-items: center; }
+.copy-success, .copy-feedback { display: none; }
+.expressive-code .copy .icon { width: 17px; height: 17px; }
+.expressive-code .copy:has(.feedback.show) .copy-default { display: none; }
+.expressive-code .copy:has(.feedback.show) :is(.copy-success, .copy-feedback) { display: grid; }
+.expressive-code .copy .feedback { clip-path: inset(50%); position: absolute!important; width: 1px!important; height: 1px!important; overflow: hidden; padding: 0; }
+/* Preserve native details, annotations, highlights and file names. */
+.sl-markdown-content starlight-file-tree { display: block; overflow: visible; font: 13px/1.5 var(--font-mono); }
+.tree-scroll { padding: 15px 19px 19px; overflow-x: auto; overscroll-behavior-inline: contain; }
+.sl-markdown-content starlight-file-tree :is(ul, li, details, summary) { border: 0; background: none; }
+.sl-markdown-content starlight-file-tree ul { position: relative; list-style: none; margin: 0; padding-left: 25px; }
+.sl-markdown-content starlight-file-tree ul.tree-root { padding: 0; min-width: max-content; }
+.sl-markdown-content starlight-file-tree li { position: relative; margin: 0; padding: 0; }
+.file-tree ul ul::before { content: ''; position: absolute; left: 9px; top: 0; bottom: 15px; width: 1px; background: var(--ui-border-default); }
+.file-tree ul ul > li::before { content: ''; position: absolute; left: -16px; top: 15px; width: 12px; height: 1px; background: var(--ui-border-subtle); }
+.sl-markdown-content starlight-file-tree .directory > details { margin: 0; padding: 0; }
+.sl-markdown-content starlight-file-tree .directory > details > summary { margin: 0; padding: 0; list-style: none; color: var(--ui-text-primary); font-weight: 400; }
+starlight-file-tree summary::marker, starlight-file-tree summary::-webkit-details-marker { display: none; content: ''; }
+.sl-markdown-content starlight-file-tree .tree-entry { display: flex; align-items: center; flex-wrap: nowrap; gap: 8px; min-height: 30px; max-width: none; white-space: nowrap; padding-right: 12px; transition: background-color .18s ease, color .18s ease; }
+.sl-markdown-content starlight-file-tree .tree-entry:hover { background: color-mix(in oklab, var(--ui-brand) 4%, transparent); }
+.sl-markdown-content starlight-file-tree .directory > details > summary:hover { color: var(--ui-accent); }
+.sl-markdown-content starlight-file-tree summary:focus-visible { outline-offset: 0; }
+.sl-markdown-content starlight-file-tree .tree-file { padding-left: 20px; }
+.sl-markdown-content starlight-file-tree .tree-entry > svg { display: block; width: 18px; height: 18px; margin: 0; fill: none; color: var(--ui-brand); flex-shrink: 0; }
+.sl-markdown-content starlight-file-tree .plate-mark > svg { fill: none; }
+.sl-markdown-content starlight-file-tree .tree-entry > .tree-chevron { width: 12px; height: 12px; transition: transform .2s ease; }
+.sl-markdown-content starlight-file-tree .tree-entry > .closed-folder,
+.sl-markdown-content starlight-file-tree details:not([open]) > summary .opened-folder { display: none; }
+.sl-markdown-content starlight-file-tree details:not([open]) > summary .closed-folder { display: block; }
+.sl-markdown-content starlight-file-tree details:not([open]) > summary .tree-chevron { transform: rotate(-90deg); }
+.sl-markdown-content starlight-file-tree .tree-file > svg, .sl-markdown-content starlight-file-tree .highlight { color: var(--ui-accent); }
+.sl-markdown-content starlight-file-tree :is(code, .highlight) { padding: 0; border: 0; border-radius: 0; background: none; font: inherit; white-space: pre; }
+.sl-markdown-content starlight-file-tree .comment { padding: 0; margin-left: 7px; min-width: 0; max-width: none; font: 11px/1.4 var(--font-sans); color: var(--ui-text-muted); white-space: nowrap; }
+starlight-file-tree .comment::before { content: ''; display: inline-block; width: 16px; height: 1px; vertical-align: middle; margin-right: 6px; background: var(--ui-accent); }
+@media (max-width: 450px) {
+    .plate-mark { width: 37px; }
+    .sl-markdown-content :is(.code-plate, starlight-file-tree)::before { width: 38px; }
+    .sl-markdown-content :is(.code-plate .header, starlight-file-tree .plate-head) { gap: 7px; }
+    .language, .copy-label, .expressive-code .copy:has(.feedback.show) .copy-feedback { display: none; }
+    .sl-markdown-content .expressive-code .frame .copy, .sl-markdown-content .expressive-code .frame .copy button { width: 44px; min-width: 44px; }
+    .expressive-code .ec-line::before { width: 35px; padding-right: 8px; margin-right: 8px; }
+    .tree-scroll { padding: 13px 12px; }
+    .sl-markdown-content starlight-file-tree .comment { display: none; }
+}
+@media (forced-colors: active) {
+    .sl-markdown-content :is(.code-plate, starlight-file-tree) { border-color: CanvasText; }
+    .plate-mark { background-image: none; }
+    .sl-markdown-content .expressive-code .frame .copy button { color: ButtonText; }
+    .sl-markdown-content .expressive-code .frame .copy button::before,
+    .sl-markdown-content .expressive-code .frame .copy button::after { border-color: ButtonText; }
+}

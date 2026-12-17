@@ -5,6 +5,7 @@ const html = decoratePedagogy(await Astro.slots.render('default'));
 ---
 <NativeMarkdown><Fragment set:html={html} /></NativeMarkdown>
 <script>
+    import { enhanceDocumentPanels } from '../lib/document-panels';
     import { tocIcon, closeIcon, arrowPrevious, arrowNext } from '../lib/pedagogy-svg';
     for (const link of document.querySelectorAll<HTMLAnchorElement>('.pagination-links a')) {
         const rtl = link.closest('[dir]')?.getAttribute('dir') === 'rtl';
@@ -14,34 +15,34 @@ const html = decoratePedagogy(await Astro.slots.render('default'));
         const arrow = template.content.firstElementChild;
         if (arrow) link.querySelector('svg')?.replaceWith(arrow);
     }
-    // Keep native popover, details, current-section tracking, search and copy handlers.
-    for (const frame of document.querySelectorAll('.expressive-code .frame')) {
-        const header = frame.querySelector<HTMLElement>('.header');
-        const pre = frame.querySelector('pre');
-        if (header && pre?.dataset.language && pre.dataset.language !== 'text') header.dataset.language = pre.dataset.language;
-    }
+    // Make a native table keyboard-scrollable only when it actually overflows.
+    const tableObserver = new ResizeObserver(entries => {
+        for (const { target } of entries) {
+            const wrapper = target as HTMLElement;
+            const scrolls = wrapper.scrollWidth > wrapper.clientWidth + 1;
+            if (scrolls) {
+                wrapper.tabIndex = 0;
+                wrapper.setAttribute('role', 'region');
+                wrapper.setAttribute('aria-label', 'Tableau à défilement horizontal');
+            } else {
+                wrapper.removeAttribute('tabindex');
+                wrapper.removeAttribute('role');
+                wrapper.removeAttribute('aria-label');
+            }
+        }
+    });
+    document.querySelectorAll('.table-scroll').forEach(el => tableObserver.observe(el));
     const pane = document.querySelector<HTMLElement>('#starlight__sidebar');
     const toc = document.querySelector<HTMLDetailsElement>('mobile-starlight-toc details');
     const nav = toc?.closest('nav');
-    const header = document.querySelector<HTMLElement>('.page > header');
-    const main = document.querySelector<HTMLElement>('main');
-    const menuButton = document.querySelector<HTMLButtonElement>('.sl-menu-button');
     const summary = toc?.querySelector('summary');
     if (summary) {
         summary.insertAdjacentHTML('afterbegin', tocIcon);
         summary.querySelector('svg')?.classList.add('qo-toc-icon');
     }
-    let active: HTMLElement | null = null;
     const veil = document.createElement('button');
     veil.className = 'qo-panel-scrim'; veil.hidden = true; veil.setAttribute('aria-label', 'Fermer le panneau'); veil.tabIndex = -1;
     if (pane || toc) document.body.append(veil);
-    const close = (restore = true) => {
-        const opener = pane?.matches(':popover-open') ? menuButton : summary;
-        if (pane?.matches(':popover-open')) pane.hidePopover();
-        if (toc) toc.open = false;
-        sync();
-        if (restore) opener?.focus();
-    };
     const dropdown = toc?.querySelector('.dropdown');
     if (dropdown) {
         const title = document.createElement('div');
@@ -51,45 +52,8 @@ const html = decoratePedagogy(await Astro.slots.render('default'));
         button.className = 'grid h-9 w-9 place-items-center border border-line-default bg-transparent text-brand';
         button.setAttribute('aria-label', 'Fermer le sommaire');
         button.innerHTML = closeIcon;
-        button.addEventListener('click', () => close());
         title.append(button);
         dropdown.prepend(title);
     }
-    function sync() {
-        const menuOpen = !!pane?.matches(':popover-open');
-        active = menuOpen ? pane! : toc?.open ? nav! : null;
-        if (main) main.inert = !!active;
-        if (header) header.inert = !!active;
-        if (pane) pane.inert = !!toc?.open && !menuOpen;
-        document.body.classList.toggle('qo-panel-open', !!active);
-        veil.hidden = !active || menuOpen;
-        for (const el of [pane, nav]) if (el) {
-            if (el === active) { el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', el === pane ? 'Navigation documentaire' : 'Sur cette page'); }
-            else { el.removeAttribute('role'); el.removeAttribute('aria-modal'); }
-        }
-        menuButton?.setAttribute('aria-expanded', String(menuOpen));
-    }
-    pane?.addEventListener('toggle', () => { if (pane.matches(':popover-open')) { if (toc) toc.open = false; sync(); pane.querySelector<HTMLElement>('button,a,summary')?.focus(); } else sync(); });
-    toc?.addEventListener('toggle', () => { if (toc.open && pane?.matches(':popover-open')) pane.hidePopover(); sync(); });
-    veil.addEventListener('click', () => close());
-    document.addEventListener('keydown', (event) => {
-        if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') close(false);
-        if (!active) return;
-        if (event.key === 'Escape') { event.preventDefault(); close(); }
-        if (event.key === 'Tab') {
-            const nodes = [...active.querySelectorAll<HTMLElement>('a,button,summary,select,[tabindex="0"]')].filter(e => e.getClientRects().length && !e.closest('[hidden]') && getComputedStyle(e).visibility !== 'hidden');
-            const first = nodes[0], last = nodes.at(-1);
-            if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last?.focus(); }
-            else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); }
-        }
-    }, true);
-    document.addEventListener('click', event => {
-        const el = event.target;
-        if (!(el instanceof Element)) return;
-        if (el.closest('button[data-open-modal]')) close(false);
-        if (el.closest('#starlight__sidebar a,mobile-starlight-toc a')) close(false);
-    }, true);
-    for (const breakpoint of ['(min-width:50rem)', '(min-width:72rem)']) {
-        matchMedia(breakpoint).addEventListener('change', () => close(false));
-    }
+    enhanceDocumentPanels({ pane, toc, nav, veil });
 </script>

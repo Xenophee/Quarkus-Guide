@@ -1,0 +1,8 @@
+---
+import { Aside as NativeAside } from '@astrojs/starlight/components';
+import type { ComponentProps } from 'astro/types';
+type Props = ComponentProps<typeof NativeAside> & { intent?: 'positive' };
+const { intent, ...props } = Astro.props;
+// Optional explicit good-practice intent; ordinary native tip remains an Astuce.
+---
+{intent ? <div data-aside-intent={intent}><NativeAside {...props}><slot /></NativeAside></div> : <NativeAside {...props}><slot /></NativeAside>}
