@@ -1,18 +1,7 @@
 ---
-
+import { hrCut } from '../lib/pedagogy-svg';
+const hatchId = 'qo-cut-' + crypto.randomUUID();
 ---
-
-<hr class="qo-divider" />
-
-<style>
-    .qo-divider {
-        border: 0;
-        height: 1px;
-        inline-size: 100%;
-        margin-block: 2.5rem;
-        background: linear-gradient(to right, var(--ui-border-strong) 0 2rem, var(--ui-border-subtle) 2rem);
-    }
-    @media (forced-colors: active) {
-        .qo-divider { background: CanvasText; }
-    }
-</style>
+<div role="separator" aria-label="Séparation de section" aria-orientation="horizontal" class="hr-cut my-[38px] mb-[44px] text-brand">
+    <Fragment set:html={hrCut.replaceAll('cut-hatch', hatchId)} />
+</div>

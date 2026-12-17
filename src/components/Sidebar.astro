@@ -1,0 +1,9 @@
+---
+import NativeSidebar from '@astrojs/starlight/components/Sidebar.astro';
+import { closeIcon } from '../lib/pedagogy-svg';
+---
+<div class="qo-drawer-title sticky top-0 z-10 flex items-center justify-between gap-4 border-b border-line-subtle bg-sidebar px-[17px] py-[14px] font-bold text-brand md:sl-hidden">
+    <span>Navigation</span>
+    <button class="qo-drawer-close grid h-9 w-9 place-items-center border border-line-default bg-transparent text-brand" popovertarget="starlight__sidebar" popovertargetaction="hide" aria-label="Fermer le menu"><Fragment set:html={closeIcon} /></button>
+</div>
+<NativeSidebar><slot /></NativeSidebar>

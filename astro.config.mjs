@@ -70,6 +70,8 @@ export default defineConfig({
             components: {
                 Hero: './src/components/Hero.astro',
                 SiteTitle: './src/components/SiteTitle.astro',
+                Sidebar: './src/components/Sidebar.astro',
+                MarkdownContent: './src/components/MarkdownContent.astro',
             },
 		}),
 	],
