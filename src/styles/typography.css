@@ -1,0 +1,77 @@
+:is(h1, h2, h3, h4, h5, h6), .site-title {
+    font-family: var(--font-display);
+    font-weight: 600;
+}
+h1, .sl-markdown-content :is(h2, h3, h4, h5, h6) { color: var(--ui-brand); }
+.site-title { color: var(--ui-accent); }
+.site-title img { flex-shrink: 0; }
+.hero h1 span { font-weight: inherit; }
+@media (max-width: 24rem) {
+    .site-title { font-size: 1rem; gap: 0.25rem; }
+}
+code, pre, kbd, samp, .sl-badge { font-family: var(--font-mono); }
+
+[data-has-sidebar] h1 {
+    margin-block: 0 0.5rem;
+    font-size: clamp(2.125rem, 1.6rem + 1.7vw, 3.125rem);
+    line-height: 1.12;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+}
+.sl-markdown-content {
+    --sl-content-gap-y: 1.125rem;
+    line-height: 1.75;
+    overflow-wrap: anywhere;
+}
+.sl-markdown-content :is(h2, h3, h4, h5, h6) {
+    line-height: 1.28;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+}
+.sl-markdown-content h2 { font-size: clamp(1.65rem, 1.4rem + 0.7vw, 2rem); }
+.sl-markdown-content h3 { font-size: 1.5rem; }
+.sl-markdown-content h4 { font-size: 1.25rem; }
+.sl-markdown-content h5 { font-size: 1.125rem; letter-spacing: 0; }
+.sl-markdown-content h6 { font-size: 1rem; letter-spacing: 0.025em; }
+/* Starlight wraps headings and their accessible anchor in level-h* containers. */
+.sl-markdown-content :is(.level-h2, .level-h3, .level-h4, .level-h5, .level-h6) {
+    padding: 0;
+    border: 0;
+    margin-block: 2rem 0.875rem;
+}
+.sl-markdown-content .level-h2 {
+    margin-block-start: 3rem;
+    padding-block-start: 1.25rem;
+    border-block-start: 1px solid var(--ui-border-subtle);
+}
+.sl-markdown-content > .level-h2:first-child {
+    margin-block-start: 0;
+}
+.sl-markdown-content .qo-divider + .level-h2 {
+    border-block-start: 0;
+    padding-block-start: 0;
+    margin-block-start: 2.5rem;
+}
+.sl-markdown-content :is(.level-h4, .level-h5, .level-h6) { margin-block-start: 1.5rem; }
+.sl-markdown-content :is(.level-h2, .level-h3, .level-h4, .level-h5, .level-h6) + * {
+    margin-block-start: 0;
+}
+.sl-markdown-content :is(h2, h3, h4, h5, h6) i { color: var(--ui-accent); }
+.sl-markdown-content :is(ul, ol):not(:where(.not-content *)) { padding-inline-start: 1.5rem; }
+.sl-markdown-content li::marker { color: var(--ui-accent); }
+.sl-markdown-content strong { color: var(--ui-text-primary); }
+.sl-markdown-content a:not(:where(.not-content *)) {
+    text-underline-offset: 0.2em;
+    text-decoration-thickness: 1px;
+}
+.sl-markdown-content a:hover:not(:where(.not-content *)) {
+    color: var(--ui-accent-strong);
+    text-decoration-thickness: 2px;
+}
+.sl-markdown-content blockquote {
+    border-inline-start: 2px solid var(--ui-border-strong);
+    padding-inline: 1.125rem 0;
+    color: var(--ui-text-secondary);
+    font-style: italic;
+}

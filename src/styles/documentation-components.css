@@ -1,0 +1,101 @@
+/* Keep native DOM, semantics and interactions; only editorial geometry changes. */
+.sl-markdown-content :not(pre) > code:not(:where(.not-content *)) {
+    background: var(--ui-surface-raised);
+    color: var(--ui-accent-strong);
+    border: 1px solid var(--ui-border-subtle);
+    border-radius: 0.125rem;
+    padding: 0.1em 0.3em;
+    font-size: 0.8125em;
+    overflow-wrap: anywhere;
+    box-decoration-break: clone;
+}
+.sl-markdown-content table {
+    display: block;
+    max-inline-size: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--ui-border-subtle);
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 0.875rem;
+    line-height: 1.6;
+}
+.sl-markdown-content :is(th, td) {
+    padding: 0.75rem 0.875rem;
+    border-block-end: 1px solid var(--ui-border-subtle);
+    vertical-align: top;
+    /* A readable minimum per column; narrow screens scroll the table locally. */
+    min-inline-size: 11rem;
+}
+.sl-markdown-content th { color: var(--ui-text-primary); background: var(--ui-surface-raised); }
+.sl-markdown-content tbody tr:last-child td { border-block-end: 0; }
+.sl-markdown-content tbody tr:hover { background: var(--ui-surface-hover); }
+.sl-markdown-content :is(th, td):is(:first-child, :last-child) { padding-inline: 0.875rem; }
+
+.sl-markdown-content .expressive-code {
+    --ec-codeFontFml: var(--font-mono);
+    --ec-uiFontFml: var(--font-mono);
+    --ec-codeFontSize: 0.8125rem;
+    --ec-codeLineHt: 1.7;
+    --ec-brdRad: 0.125rem;
+    min-inline-size: 0;
+    margin-block: 1.5rem;
+}
+.sl-markdown-content .expressive-code .frame {
+    box-shadow: none;
+    border: 1px solid var(--ui-border-strong);
+    border-radius: 0.125rem;
+}
+.sl-markdown-content .expressive-code pre { border: 0; }
+.sl-markdown-content .expressive-code .header { border-radius: 0; }
+.sl-markdown-content .expressive-code .title { font-family: var(--font-mono); font-size: 0.75rem; }
+.sl-markdown-content .expressive-code .copy button { border-radius: 0.125rem; }
+.sl-markdown-content .expressive-code .copy button:focus-visible {
+    outline: 2px solid var(--ui-focus);
+    outline-offset: -3px;
+}
+
+.sl-markdown-content starlight-tabs { min-inline-size: 0; margin-block: 1.5rem; }
+.sl-markdown-content .tablist-wrapper { margin-block: 0 1rem; padding-block-start: 0.25rem; }
+.sl-markdown-content [role='tablist'] { border-block-end: 1px solid var(--ui-border-default); }
+.sl-markdown-content [role='tab'] {
+    --sl-tab-color-border: transparent;
+    font: 400 0.875rem/1.5 var(--font-sans);
+    color: var(--ui-text-secondary);
+    padding: 0.625rem 0.875rem;
+    white-space: nowrap;
+    border-radius: 0;
+}
+.sl-markdown-content [role='tab']:hover { color: var(--ui-accent-strong); background: var(--ui-surface-hover); }
+.sl-markdown-content [role='tab'][aria-selected='true'] {
+    --sl-tab-color-border: var(--ui-border-selected);
+    background: var(--ui-surface-selected);
+    color: var(--ui-accent);
+    font-weight: 700;
+}
+.sl-markdown-content [role='tabpanel'] { min-inline-size: 0; }
+.sl-markdown-content [role='tabpanel'] > :first-child { margin-block-start: 0; }
+.sl-markdown-content :is(.card, .sl-link-card), [data-has-sidebar] .pagination-links a {
+    background: var(--ui-surface);
+    border: 1px solid var(--ui-border-default);
+    border-radius: 0.125rem;
+    box-shadow: none;
+}
+.sl-markdown-content .card { padding: 1.25rem; }
+.sl-markdown-content .card .icon {
+    color: var(--ui-accent);
+    border-color: var(--ui-border-strong);
+    background: transparent;
+}
+.sl-markdown-content .sl-link-card { padding: 1rem 1.25rem; }
+.sl-markdown-content .sl-link-card .icon { color: var(--ui-accent); }
+.sl-markdown-content .sl-link-card:hover, [data-has-sidebar] .pagination-links a:hover {
+    border-color: var(--ui-border-selected);
+    background: var(--ui-surface-hover);
+}
+[data-has-sidebar] .pagination-links {
+    border-block-start: 1px solid var(--ui-border-subtle);
+    padding-block-start: 1.5rem;
+    gap: 1rem;
+}
+[data-has-sidebar] .pagination-links a { padding: 1rem; }
+[data-has-sidebar] .pagination-links .link-title { font: 600 1.125rem/1.4 var(--font-display); }

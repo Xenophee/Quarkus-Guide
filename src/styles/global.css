@@ -13,29 +13,11 @@
 @import './theme/normal/dark.css';
 @import './theme/contexts.css';
 @import './theme/starlight.css';
+@import './documentation-layout.css';
+@import './typography.css';
+@import './navigation.css';
 @import './aside-badge.css';
-@import './others.css';
+@import './documentation-components.css';
 
-/* Existing hierarchy and spacing; detailed editorial styling belongs to lot 03. */
-.level-h2 {
-    @apply mb-14 p-5 border border-decor-soft;
-}
-.level-h3, .level-h4, .level-h5, .level-h6 {
-    @apply mb-10 p-3 border-b border-decor-strong;
-}
-.level-h3 i, .level-h4 i, .level-h5 i, .level-h6 i {
-    @apply text-decor-strong;
-}
-a { @apply rounded; }
+/* Portal spacing is outside the documentary composition. */
 .hero .sl-link-button { @apply px-15; }
-
-/* Preserve the pre-migration document/TOC widths after Starlight's layout update. */
-@media (min-width: 72rem) {
-    [data-has-sidebar][data-has-toc] .right-sidebar-container {
-        width: calc(var(--sl-sidebar-width) + (100% - var(--sl-content-width) - var(--sl-sidebar-width)) / 2);
-    }
-
-    [data-has-sidebar][data-has-toc] .main-pane {
-        width: calc(var(--sl-content-width) + (100% - var(--sl-content-width) - var(--sl-sidebar-width)) / 2);
-    }
-}

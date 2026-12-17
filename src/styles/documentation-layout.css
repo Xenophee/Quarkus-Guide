@@ -1,0 +1,41 @@
+/* Native Starlight breakpoints: sidebar at 50rem, desktop TOC at 72rem.
+   Equal navigation rails centre the reading axis at every desktop width. */
+:root[data-has-sidebar] {
+    --sl-sidebar-width: 17rem;
+    --sl-content-width: 45rem;
+}
+[data-has-sidebar] .main-pane {
+    min-inline-size: 0;
+}
+[data-has-sidebar] .content-panel {
+    padding-block: 2rem;
+}
+[data-has-sidebar] .content-panel + .content-panel {
+    border-block-start: 0;
+    padding-block-start: 0;
+}
+[data-has-sidebar] .sl-container {
+    margin-inline: auto;
+    min-inline-size: 0;
+}
+@media (min-width: 50rem) {
+    [data-has-sidebar] .content-panel { padding-inline: 2rem; }
+    [data-has-sidebar] .content-panel:first-child { padding-block-start: 2.75rem; }
+}
+@media (min-width: 72rem) {
+    [data-has-sidebar][data-has-toc] .right-sidebar-container {
+        width: var(--sl-sidebar-width);
+        flex-shrink: 0;
+        min-block-size: calc(100dvh - var(--sl-nav-height));
+    }
+    [data-has-sidebar][data-has-toc] .right-sidebar {
+        width: var(--sl-sidebar-width);
+    }
+    [data-has-sidebar][data-has-toc] .main-pane {
+        --sl-content-margin-inline: auto;
+        width: calc(100% - var(--sl-sidebar-width));
+    }
+}
+@media print {
+    [data-has-sidebar][data-has-toc] .main-pane { width: 100%; }
+}

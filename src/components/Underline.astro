@@ -2,6 +2,15 @@
 
 ---
 
-<span class="underline underline-offset-4 decoration-1">
+<span class="qo-underline">
     <slot />
 </span>
+
+<style>
+    .qo-underline {
+        text-decoration: underline;
+        text-decoration-color: var(--ui-border-strong);
+        text-decoration-thickness: 0.08em;
+        text-underline-offset: 0.2em;
+    }
+</style>
