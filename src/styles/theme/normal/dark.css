@@ -2,6 +2,7 @@
 @utility palette-dark {
   --ui-canvas: var(--color-ink-950);
   --ui-surface: var(--color-ink-900);
+  --ui-surface-plate: color-mix(in oklab, var(--ui-brand) 8%, var(--ui-surface));
   --ui-surface-raised: var(--color-ink-800);
   --ui-sidebar: var(--color-ink-950);
   --ui-surface-brand: var(--color-cyanotype-900);

@@ -29,7 +29,7 @@ import NativeSearch from '@astrojs/starlight/components/Search.astro';
         head.append(mark, title, leader);
         if (close) {
             // Reuse the very same native button, rather than duplicate its action.
-            close.className = 'qo-search-close grid h-11 w-11 shrink-0 place-items-center border-0 bg-transparent text-on-brand hover:text-accent';
+            close.className = 'qo-search-close grid h-11 w-11 shrink-0 cursor-pointer place-items-center border-0 bg-transparent text-on-brand hover:text-accent';
             close.setAttribute('aria-label', 'Fermer la recherche');
             close.innerHTML = closeIcon;
             head.append(close);

@@ -1,98 +1,90 @@
-/** Coordinate Starlight's native popover/details, including their exit transition.
- * Native activation, navigation, current-section tracking and Pagefind remain owners. */
-export function enhanceDocumentPanels({ pane, toc, nav, veil }: {
+/** The native sidebar popover is modal; the native TOC details is a disclosure.
+ * Starlight owns TOC toggling, outside/link clicks, Escape and current-section tracking. */
+export function enhanceDocumentPanels({ pane, toc }: {
     pane: HTMLElement | null;
     toc: HTMLDetailsElement | null | undefined;
-    nav: HTMLElement | null | undefined;
-    veil: HTMLButtonElement;
 }) {
     const header = document.querySelector<HTMLElement>('.page > header');
     const main = document.querySelector<HTMLElement>('main');
     const menuButton = document.querySelector<HTMLButtonElement>('.sl-menu-button');
-    const summary = toc?.querySelector('summary');
+    const dropdown = toc?.querySelector<HTMLElement>('.dropdown');
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-    let active: HTMLElement | null = null;
-    let closing: HTMLElement | null = null;
+    let active = false;
+    let closing = false;
     let releaseTimer: ReturnType<typeof setTimeout> | undefined;
-    let focusAfterClose: HTMLElement | null = null;
+    let focusAfterClose = false;
     let returnFocus = true;
     const menuOpen = () => !!pane?.matches(':popover-open');
-    const opened = () => menuOpen() ? pane : toc?.open ? nav! : null;
-    function sync() {
-        active = opened() ?? closing;
-        if (main) main.inert = !!active;
-        if (header) header.inert = !!active;
-        if (pane) pane.inert = active === nav;
-        document.body.classList.toggle('qo-panel-open', !!active);
-        // The menu uses the native top-layer backdrop. The TOC shares this veil.
-        veil.hidden = false;
-        veil.classList.toggle('is-open', !!toc?.open && !menuOpen());
-        for (const el of [pane, nav]) if (el) {
-            if (el === active) {
-                el.setAttribute('role', 'dialog');
-                el.setAttribute('aria-modal', 'true');
-                el.setAttribute('aria-label', el === pane ? 'Navigation documentaire' : 'Sur cette page');
+
+    // Keep fading closed content renderable, but never keyboard-operable.
+    function syncToc() { if (dropdown) dropdown.inert = !toc?.open; }
+    function closeToc() { if (toc) toc.open = false; syncToc(); }
+    toc?.addEventListener('toggle', syncToc);
+    syncToc();
+
+    function syncDrawer() {
+        active = menuOpen() || closing;
+        if (main) main.inert = active;
+        if (header) header.inert = active;
+        document.body.classList.toggle('qo-panel-open', active);
+        if (pane) {
+            if (active) {
+                pane.setAttribute('role', 'dialog');
+                pane.setAttribute('aria-modal', 'true');
+                pane.setAttribute('aria-label', 'Navigation documentaire');
             } else {
-                el.removeAttribute('role'); el.removeAttribute('aria-modal');
+                pane.removeAttribute('role'); pane.removeAttribute('aria-modal');
             }
         }
         menuButton?.setAttribute('aria-expanded', String(menuOpen()));
     }
-    function finish() {
+    function finishDrawer() {
         clearTimeout(releaseTimer);
-        closing = null;
-        toc?.removeAttribute('data-panel-closing');
-        sync();
-        if (!active) focusAfterClose?.focus();
-        focusAfterClose = null;
+        closing = false;
+        syncDrawer();
+        if (!active && focusAfterClose) menuButton?.focus();
+        focusAfterClose = false;
         returnFocus = true;
     }
-    function changed(previous: HTMLElement | null) {
+    function changed(previous: boolean) {
         clearTimeout(releaseTimer);
-        if (opened()) {
-            closing = null;
-            focusAfterClose = null;
-            toc?.removeAttribute('data-panel-closing');
-            sync();
+        if (menuOpen()) {
+            closing = false;
+            focusAfterClose = false;
+            syncDrawer();
         } else if (previous) {
-            closing = previous;
-            if (previous === nav) toc?.setAttribute('data-panel-closing', '');
-            focusAfterClose = returnFocus ? previous === pane ? menuButton : summary ?? null : null;
-            sync();
-            releaseTimer = setTimeout(finish, reduced.matches ? 0 : 240);
-        } else sync();
+            closing = true;
+            focusAfterClose = returnFocus;
+            syncDrawer();
+            releaseTimer = setTimeout(finishDrawer, reduced.matches ? 0 : 240);
+        } else syncDrawer();
     }
-    function close(restore = true, immediate = false) {
+    function closeDrawer(restore = true, immediate = false) {
         returnFocus = restore;
         const previous = active;
         if (menuOpen()) pane!.hidePopover();
-        if (toc) toc.open = false;
         changed(previous);
-        if (immediate) finish();
+        if (immediate) finishDrawer();
     }
     pane?.addEventListener('toggle', () => {
         const previous = active;
         if (menuOpen()) {
-            if (toc) toc.open = false;
+            closeToc();
             changed(previous);
             pane.querySelector<HTMLElement>('button,a,summary')?.focus();
         } else changed(previous);
     });
-    toc?.addEventListener('toggle', () => {
-        const previous = active;
-        if (toc.open && menuOpen()) pane!.hidePopover();
-        changed(previous);
-        if (toc.open) nav?.querySelector<HTMLButtonElement>('.qo-toc-panel-title button')?.focus();
-    });
-    nav?.querySelector('.qo-toc-panel-title button')?.addEventListener('click', () => close());
-    veil.addEventListener('click', () => close());
     document.addEventListener('keydown', event => {
-        // Release inert synchronously so native Pagefind can receive focus.
-        if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') { close(false, true); return; }
+        // Release modal inert synchronously before the native search handler.
+        if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+            closeToc(); closeDrawer(false, true); return;
+        }
+        // TOC keyboard handling belongs to Starlight. No Tab loop or Escape
+        // interception here unless the modal drawer actually owns the event.
         if (!active) return;
-        if (event.key === 'Escape') { event.preventDefault(); close(); }
-        if (event.key === 'Tab') {
-            const nodes = [...active.querySelectorAll<HTMLElement>('a,button,summary,select,[tabindex="0"]')].filter(e => e.getClientRects().length && !e.closest('[hidden]') && getComputedStyle(e).visibility !== 'hidden');
+        if (event.key === 'Escape') { event.preventDefault(); closeDrawer(); }
+        if (event.key === 'Tab' && pane) {
+            const nodes = [...pane.querySelectorAll<HTMLElement>('a,button,summary,select,[tabindex="0"]')].filter(e => e.getClientRects().length && !e.closest('[hidden]') && getComputedStyle(e).visibility !== 'hidden');
             const first = nodes[0], last = nodes.at(-1);
             if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last?.focus(); }
             else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); }
@@ -100,12 +92,13 @@ export function enhanceDocumentPanels({ pane, toc, nav, veil }: {
     }, true);
     document.addEventListener('click', event => {
         if (!(event.target instanceof Element)) return;
-        if (event.target.closest('button[data-open-modal]')) close(false, true);
-        if (event.target.closest('#starlight__sidebar a,mobile-starlight-toc a')) close(false);
+        if (event.target.closest('button[data-open-modal]')) { closeToc(); closeDrawer(false, true); }
+        if (event.target.closest('.sl-menu-button')) closeToc();
+        if (event.target.closest('#starlight__sidebar a')) closeDrawer(false);
     }, true);
     for (const breakpoint of ['(min-width:50rem)', '(min-width:72rem)']) {
-        matchMedia(breakpoint).addEventListener('change', () => close(false, true));
+        matchMedia(breakpoint).addEventListener('change', () => { closeToc(); closeDrawer(false, true); });
     }
-    reduced.addEventListener('change', () => { if (closing) finish(); });
-    sync();
+    reduced.addEventListener('change', () => { if (closing) finishDrawer(); });
+    syncDrawer();
 }

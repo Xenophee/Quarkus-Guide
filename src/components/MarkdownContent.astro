@@ -6,7 +6,7 @@ const html = decoratePedagogy(await Astro.slots.render('default'));
 <NativeMarkdown><Fragment set:html={html} /></NativeMarkdown>
 <script>
     import { enhanceDocumentPanels } from '../lib/document-panels';
-    import { tocIcon, closeIcon, arrowPrevious, arrowNext } from '../lib/pedagogy-svg';
+    import { tocIcon, arrowPrevious, arrowNext } from '../lib/pedagogy-svg';
     for (const link of document.querySelectorAll<HTMLAnchorElement>('.pagination-links a')) {
         const rtl = link.closest('[dir]')?.getAttribute('dir') === 'rtl';
         const next = link.rel === 'next';
@@ -34,26 +34,10 @@ const html = decoratePedagogy(await Astro.slots.render('default'));
     document.querySelectorAll('.table-scroll').forEach(el => tableObserver.observe(el));
     const pane = document.querySelector<HTMLElement>('#starlight__sidebar');
     const toc = document.querySelector<HTMLDetailsElement>('mobile-starlight-toc details');
-    const nav = toc?.closest('nav');
     const summary = toc?.querySelector('summary');
     if (summary) {
         summary.insertAdjacentHTML('afterbegin', tocIcon);
         summary.querySelector('svg')?.classList.add('qo-toc-icon');
     }
-    const veil = document.createElement('button');
-    veil.className = 'qo-panel-scrim'; veil.hidden = true; veil.setAttribute('aria-label', 'Fermer le panneau'); veil.tabIndex = -1;
-    if (pane || toc) document.body.append(veil);
-    const dropdown = toc?.querySelector('.dropdown');
-    if (dropdown) {
-        const title = document.createElement('div');
-        title.className = 'qo-toc-panel-title flex items-center justify-between border-b border-line-subtle bg-sidebar px-[17px] py-[14px] font-bold text-brand';
-        title.textContent = 'Sur cette page';
-        const button = document.createElement('button');
-        button.className = 'grid h-9 w-9 place-items-center border border-line-default bg-transparent text-brand';
-        button.setAttribute('aria-label', 'Fermer le sommaire');
-        button.innerHTML = closeIcon;
-        title.append(button);
-        dropdown.prepend(title);
-    }
-    enhanceDocumentPanels({ pane, toc, nav, veil });
+    enhanceDocumentPanels({ pane, toc });
 </script>

@@ -95,9 +95,6 @@ site-search dialog::backdrop { background: var(--ui-overlay); }
     --pagefind-ui-tag: var(--ui-surface-selected);
     --pagefind-ui-font: var(--font-sans);
 }
-#starlight__search .pagefind-ui__search-input { border-color: var(--ui-border-default); }
-#starlight__search :is(input, button):focus-visible { outline: 2px solid var(--ui-focus); outline-offset: -3px; }
-#starlight__search mark { color: var(--ui-accent); text-decoration: underline; }
 
 
 /* Browser accessibility preferences remain native; no preferences manager. */

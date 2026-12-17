@@ -9,8 +9,8 @@
 /* Only real native scroll hosts. No overflow or layout is introduced here.
    These unlayered rules also replace Expressive Code's scrollbar cosmetics. */
 :is(html, #starlight__sidebar, .right-sidebar, mobile-starlight-toc .dropdown,
-    .sl-markdown-content table, .expressive-code pre, .tablist-wrapper,
-    site-search dialog, site-search .dialog-frame) {
+    .sl-markdown-content table, .table-scroll, .expressive-code pre, .tablist-wrapper,
+    site-search dialog, site-search .dialog-frame, site-search .qo-search-body) {
     scrollbar-width: auto;
     scrollbar-color: auto;
 

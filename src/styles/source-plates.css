@@ -7,7 +7,7 @@
     border: 1px solid var(--ui-border-subtle);
     border-radius: 0;
     box-shadow: none;
-    background: var(--ui-surface);
+    background: var(--ui-surface-plate);
 }
 .sl-markdown-content :is(.code-plate, starlight-file-tree)::before {
     content: '';
@@ -39,7 +39,7 @@
     --ec-codeLineHt: 1.85;
     --ec-brdRad: 0;
     --ec-brdWd: 0;
-    --ec-codeBg: var(--ui-surface);
+    --ec-codeBg: var(--ui-surface-plate);
     --ec-codePadInl: 0;
 }
 .sl-markdown-content .expressive-code .frame { margin: 0; }
@@ -95,7 +95,7 @@
     border: 0;
     border-radius: 0;
     box-shadow: none;
-    background: var(--ui-surface);
+    background: var(--ui-surface-plate);
     overflow: auto;
     overscroll-behavior-inline: contain;
     counter-reset: source-line;

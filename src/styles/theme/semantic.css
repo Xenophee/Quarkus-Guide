@@ -1,6 +1,7 @@
 /* Shared naming contract, adapted from Quizine Documentation (dev).
    Components consume roles; pigment assignments live in the context palettes. */
 @theme inline {
+    --color-surface-plate: var(--ui-surface-plate);
     --color-canvas: var(--ui-canvas);
     --color-surface: var(--ui-surface);
     --color-surface-raised: var(--ui-surface-raised);

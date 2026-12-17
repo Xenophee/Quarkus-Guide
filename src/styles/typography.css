@@ -40,17 +40,17 @@ code, pre, kbd, samp, .sl-badge { font-family: var(--font-mono); }
     border: 0;
     margin-block: 2rem 0.875rem;
 }
-.sl-markdown-content .level-h2:not(:where(.card *, .alert *, .not-content *)) {
+.sl-markdown-content .level-h2:not(:where(.card *, .module *, .alert *, .not-content *)) {
     position: relative;
-    margin-block: 48px 17px;
+    margin-block: 64px 26px;
     padding-inline-start: 23px;
 }
-.sl-markdown-content .level-h3:not(:where(.card *, .alert *, .not-content *)) {
+.sl-markdown-content .level-h3:not(:where(.card *, .module *, .alert *, .not-content *)) {
     position: relative;
-    margin-block: 32px 13px;
+    margin-block: 56px 24px;
     padding-inline-start: 17px;
 }
-.sl-markdown-content .level-h2:not(:where(.card *, .alert *, .not-content *))::before {
+.sl-markdown-content .level-h2:not(:where(.card *, .module *, .alert *, .not-content *))::before {
     content: '';
     position: absolute;
     inset-block: 4px;
@@ -59,7 +59,7 @@ code, pre, kbd, samp, .sl-badge { font-family: var(--font-mono); }
     border-block: 1px solid var(--ui-accent);
     background: repeating-linear-gradient(135deg, transparent 0 4px, color-mix(in oklab, var(--ui-accent) 50%, transparent) 4px 5px);
 }
-.sl-markdown-content .level-h3:not(:where(.card *, .alert *, .not-content *))::before {
+.sl-markdown-content .level-h3:not(:where(.card *, .module *, .alert *, .not-content *))::before {
     content: '';
     position: absolute;
     inset-inline-start: 0;
@@ -72,7 +72,8 @@ code, pre, kbd, samp, .sl-badge { font-family: var(--font-mono); }
 .sl-markdown-content > :is(.level-h2, .level-h3):first-child {
     margin-block-start: 0;
 }
-.sl-markdown-content :is(.level-h4, .level-h5, .level-h6) { margin-block-start: 1.5rem; }
+.sl-markdown-content .level-h4:not(:where(.card *, .module *, .alert *, .not-content *)) { margin-block: 32px 16px; }
+.sl-markdown-content :is(.level-h5, .level-h6) { margin-block-start: 1.5rem; }
 .sl-markdown-content :is(.level-h2, .level-h3, .level-h4, .level-h5, .level-h6) + * {
     margin-block-start: 0;
 }
@@ -93,4 +94,10 @@ code, pre, kbd, samp, .sl-badge { font-family: var(--font-mono); }
     padding-inline: 1.125rem 0;
     color: var(--ui-text-secondary);
     font-style: italic;
+}
+@media (max-width: 450px) {
+    .sl-markdown-content .level-h2:not(:where(.card *, .module *, .alert *, .not-content *)) { margin-block: 48px 22px; }
+    .sl-markdown-content .level-h3:not(:where(.card *, .module *, .alert *, .not-content *)) { margin-block: 40px 20px; }
+    .sl-markdown-content .level-h4:not(:where(.card *, .module *, .alert *, .not-content *)) { margin-block: 28px 14px; }
+    .sl-markdown-content > :is(.level-h2, .level-h3):first-child { margin-block-start: 0; }
 }

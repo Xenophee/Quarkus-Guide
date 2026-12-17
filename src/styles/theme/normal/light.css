@@ -2,6 +2,7 @@
 @utility palette-light {
   --ui-canvas: var(--color-ivory-100);
   --ui-surface: var(--color-ivory-50);
+  --ui-surface-plate: color-mix(in oklab, var(--ui-brand) 6%, var(--ui-surface));
   --ui-surface-raised: var(--color-ivory-50);
   --ui-sidebar: var(--color-ivory-200);
   --ui-surface-brand: var(--color-cyanotype-900);

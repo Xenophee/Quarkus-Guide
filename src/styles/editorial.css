@@ -14,8 +14,6 @@
     .qo-lead { font-size: 18px; }
     .qo-folio-hatch { width: 20px; }
     .qo-title-zone::before { inset-inline-start: -13px; height: 32px; }
-    .sl-markdown-content .level-h2:not(:where(.card *, .alert *, .not-content *)) { margin-block-start: 38px; }
-    .sl-markdown-content > .level-h2:first-child { margin-block-start: 0; }
     .sl-markdown-content :is(.level-h3, .level-h3 > h3) { font-size: 20px; }
 }
 @media (forced-colors: active) {

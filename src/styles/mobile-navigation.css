@@ -1,23 +1,7 @@
-/* Native popover + details surfaces, with repeatable 240ms enter/exit states.
-   Closed details content remains renderable until its dropdown finishes fading. */
-.qo-panel-scrim {
-    position: fixed;
-    inset: 0;
-    width: 100%;
-    height: 100dvh;
-    z-index: 49;
-    border: 0;
-    border-radius: 0;
-    background: var(--ui-overlay);
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-    transition: opacity .24s ease, visibility 0s .24s;
-}
-.qo-panel-scrim.is-open { opacity: 1; visibility: visible; pointer-events: auto; transition-delay: 0s; }
+/* Modal native drawer and non-modal native TOC disclosure have separate contracts. */
 body.qo-panel-open { overflow: hidden; }
-.qo-drawer-close .icon, .qo-toc-panel-title .icon { width: 20px; height: 20px; }
-.qo-drawer-close:hover, .qo-toc-panel-title button:hover { background: var(--ui-surface-hover); }
+.qo-drawer-close .icon { width: 20px; height: 20px; }
+.qo-drawer-close:hover { background: var(--ui-surface-hover); }
 @media (min-width: 50rem) { .qo-drawer-title { display: none; } }
 @media (max-width: 49.999rem) {
     :root { --sl-nav-height: 60px; --sl-nav-pad-x: 7px; --sl-menu-button-size: 44px; }
@@ -75,7 +59,10 @@ body.qo-panel-open { overflow: hidden; }
 }
 @media (max-width: 71.999rem) {
     :root[data-has-toc] { --sl-mobile-toc-height: 54px; }
-    mobile-starlight-toc nav { z-index: 50; }
+    /* Header is border-box and has this same native height. Do not retain the
+       native -1px/border overlap: the summary starts exactly below the header. */
+    mobile-starlight-toc nav { top: var(--sl-nav-height); border-block-start: 0; }
+    mobile-starlight-toc details { position: relative; }
     mobile-starlight-toc summary {
         display: grid;
         grid-template-columns: 16px minmax(0,1fr) 16px;
@@ -92,15 +79,14 @@ body.qo-panel-open { overflow: hidden; }
     mobile-starlight-toc .display-current { grid-column: 2; grid-row: 2; text-align: start; font-size: 13px; font-weight: 700; color: var(--ui-brand); line-height: 1.4; }
     mobile-starlight-toc .caret { position: absolute; right: 13px; top: 19px; width: 16px; height: 16px; transform: rotate(90deg); transition: transform .24s ease; }
     mobile-starlight-toc details[open] .caret { transform: rotate(-90deg); }
-    mobile-starlight-toc details:is([open], [data-panel-closing]) > summary { visibility: hidden; }
     mobile-starlight-toc details::details-content { content-visibility: visible; }
     mobile-starlight-toc .dropdown {
         display: block;
-        position: fixed;
-        top: var(--sl-nav-height);
+        position: absolute;
+        inset-block-start: 100%;
         inset-inline: 0;
         width: 100%;
-        max-height: calc(100dvh - var(--sl-nav-height) - 14px);
+        max-height: calc(100dvh - var(--sl-nav-height) - var(--sl-mobile-toc-height));
         margin: 0;
         padding: 0;
         background: var(--ui-sidebar);
@@ -109,21 +95,20 @@ body.qo-panel-open { overflow: hidden; }
         opacity: 0;
         visibility: hidden;
         pointer-events: none;
-        transform: translateY(-13px);
-        transition: opacity .24s ease, transform .24s ease, visibility 0s .24s;
+        transform: translateY(4px);
+        clip-path: inset(0 0 100%);
+        transition: opacity .24s ease, transform .24s ease, clip-path .24s ease, visibility 0s .24s;
     }
-    mobile-starlight-toc details[open] .dropdown { opacity: 1; visibility: visible; pointer-events: auto; transform: none; transition-delay: 0s; }
+    mobile-starlight-toc details[open] .dropdown { opacity: 1; visibility: visible; pointer-events: auto; transform: none; clip-path: inset(0); transition-delay: 0s; }
     mobile-starlight-toc .dropdown > ul { margin: 6px 0; padding: 8px 0 15px; }
     mobile-starlight-toc .dropdown a { font-size: 14px; padding: 11px 15px; border: 0; border-left: 2px solid transparent; border-radius: 0; line-height: 1.5; }
     mobile-starlight-toc .dropdown a[aria-current=true] { border-color: var(--ui-accent); }
     mobile-starlight-toc .dropdown a[aria-current=true]::after { display: none; }
 }
 @media (forced-colors: active) {
-    .qo-panel-scrim { background: Canvas; }
-    .qo-panel-scrim.is-open { opacity: .8; }
     .sl-menu-button, .page > header button[data-open-modal] { border-color: ButtonText; }
 }
 @media (prefers-reduced-motion: reduce) {
-    .qo-panel-scrim, #starlight__sidebar, #starlight__sidebar::backdrop,
+    #starlight__sidebar, #starlight__sidebar::backdrop,
     mobile-starlight-toc .dropdown, mobile-starlight-toc .caret { transition: none; }
 }
